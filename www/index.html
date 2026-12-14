@@ -1,0 +1,3725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#b84a24">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="terracotta">
+  <title>التحفة السنية بشرح المقدمة الآجرومية — المستكشف التفاعلي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --secondary-border: #c4b29e;
+      --brass-light: #d8c3b0;
+      --brass-mid: #b5893e;
+      --error-border: #e2b4b4;
+      --error-container: #fbecec;
+      --on-error-container: #7d1919;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9e3d1c;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ebd9;
+      --on-secondary-container: #664615;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #1d6356;
+      --warning: #b5893e;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Arabic-first with Terracotta editorial pairing) */
+      --font-headline: 'Amiri', 'Cormorant Garamond', serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale (Dashboard / Reference Explorer) */
+      --display-size: clamp(1.95rem, 1.45rem + 1.6vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03125rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--brass-mid), var(--brass-light));
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Masthead */
+    .hero-band {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-sm);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .hero-meta-sub {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--primary-border);
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+
+    .hero-lede {
+      max-width: 72ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+      font-size: 1.03rem;
+      line-height: 1.75;
+    }
+
+    /* Brass diamond ornamental divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Top Jump Nav */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .nav-links-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+
+    .nav-pill.is-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-pill.is-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: 3px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      white-space: nowrap;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--outline-variant);
+      padding: 3px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* KPI Arch Cards Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.85rem, 1.4rem + 1.2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+
+    .arch-caption {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.94rem;
+      max-width: 68ch;
+    }
+
+    /* Search & Filter Panel */
+    .search-toolbar {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .search-controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .field-hint {
+      font-weight: 400;
+      color: var(--on-surface-variant);
+    }
+
+    .input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px var(--primary-container);
+    }
+
+    .select-input {
+      padding-inline-end: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .textarea-input {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--primary-border);
+      color: var(--on-surface);
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .search-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Two-Column Book Workspace */
+    .study-grid {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .toc-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      max-height: 820px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .toc-section-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .toc-section-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .toc-item {
+      width: 100%;
+      text-align: start;
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+
+    .toc-item:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .toc-item.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset -4px 0 0 var(--primary);
+    }
+
+    .toc-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .toc-item-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+
+    .toc-item-snippet {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .toc-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-done { color: var(--tertiary); }
+    .icon-star { color: var(--secondary); }
+
+    /* Reader Pane */
+    .reader-panel {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .reader-panel.is-large-text {
+      font-size: 1.14rem;
+    }
+
+    .reader-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .reader-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chapter-heading {
+      font-family: var(--font-headline);
+      font-size: clamp(1.55rem, 1.3rem + 0.9vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Classical Matn Box */
+    .matn-box {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .matn-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .matn-text {
+      font-family: var(--font-headline);
+      font-size: 1.32rem;
+      line-height: 1.95;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .reader-panel.is-large-text .matn-text {
+      font-size: 1.52rem;
+    }
+
+    /* Sharh Sections */
+    .sharh-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sharh-subhead {
+      font-family: var(--font-headline);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .sharh-summary {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.85;
+      max-width: 68ch;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .rule-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .rule-card-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .rule-card-body {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .rule-example {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      border-radius: var(--rounded);
+      padding: 4px 10px;
+      margin-top: var(--space-xs);
+      display: inline-block;
+    }
+
+    /* Parsing Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-paper);
+    }
+
+    table.irab-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.94rem;
+    }
+
+    .irab-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    .irab-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.7;
+    }
+
+    .irab-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .irab-word {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Quick In-Chapter Check */
+    .quick-check-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      min-height: 44px;
+      text-align: start;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .quiz-option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    .quiz-option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .feedback-banner.is-success {
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+
+    .feedback-banner.is-error {
+      background: var(--error-container);
+      border: 1px solid var(--error-border);
+      color: var(--on-error-container);
+    }
+
+    /* Notes Box */
+    .notes-box {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .notes-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.84rem;
+      color: var(--tertiary);
+    }
+
+    /* Tonal Plaster Band for I'rab Matrix */
+    .tonal-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .diagnostic-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .selector-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .readout-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .readout-sign-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.25rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .matrix-cell-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-cell-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .matrix-cell-btn.is-active-cell {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .matrix-cell-btn.is-na {
+      color: var(--on-surface-variant);
+      opacity: 0.65;
+      font-weight: 400;
+    }
+
+    /* Practice Workbench */
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .workbench-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sentence-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      justify-content: center;
+    }
+
+    .token-btn {
+      min-height: 48px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .token-btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .token-btn.is-active-token {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .token-detail-box {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .highlight-match {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Reader Bottom Nav */
+    .chapter-pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .study-grid {
+        grid-template-columns: 1fr;
+      }
+      .toc-panel {
+        max-height: 360px;
+      }
+      .diagnostic-layout,
+      .workbench-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Mobile App Shell Controls (Hidden on Desktop, Active on Mobile <= 768px) */
+    .mobile-explorer-bar {
+      display: none;
+    }
+    .mobile-bottom-nav {
+      display: none;
+    }
+    .mobile-toast {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 16px;
+      right: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--on-surface);
+      color: var(--surface-paper);
+      border-right: 4px solid var(--brass-mid);
+      padding: 10px 16px;
+      border-radius: var(--rounded-lg);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--soft-shadow-raised);
+      z-index: 1200;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .mobile-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero-band {
+        padding-top: calc(14px + env(safe-area-inset-top));
+        padding-bottom: 10px;
+        background: linear-gradient(180deg, var(--primary-container) 0%, var(--background) 100%);
+        border-bottom: var(--warm-hairline);
+        margin-inline: calc(-1 * var(--space-md));
+        padding-inline: var(--space-md);
+      }
+      .hero-lede {
+        display: none;
+      }
+      .ornament-rule {
+        margin-block: 8px;
+        font-size: 0.72rem;
+      }
+      .quick-nav .nav-links-group {
+        display: none;
+      }
+      .quick-nav {
+        justify-content: center;
+      }
+      .page-grid {
+        padding: 12px var(--space-md) calc(84px + env(safe-area-inset-bottom));
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .arch-card {
+        padding: 12px 10px;
+        border-radius: 18px 18px 6px 6px;
+      }
+      .arch-value {
+        font-size: 1.55rem;
+      }
+      .mobile-explorer-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .mobile-explorer-bar .btn {
+        min-height: 44px;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+        border-radius: var(--rounded-lg);
+      }
+      .search-toolbar.is-mobile-collapsed {
+        display: none;
+      }
+      .toc-panel.is-mobile-collapsed {
+        display: none;
+      }
+      .search-controls-row {
+        grid-template-columns: 1fr;
+      }
+      .filter-pills-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .filter-pill, .btn, .toc-item, .quiz-option-btn, .matrix-cell-btn, .token-btn, .text-input, .select-input {
+        min-height: 44px;
+      }
+      .reader-panel,
+      .tonal-band,
+      .workbench-card,
+      .selector-panel,
+      .readout-card {
+        padding: var(--space-md);
+      }
+      .matn-text {
+        font-size: 1.2rem;
+        line-height: 1.85;
+      }
+      .chapter-pagination {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        background: var(--surface-paper);
+        border-top: 1px solid var(--outline-variant);
+        box-shadow: 0 -4px 18px rgb(38 27 21 / 0.08);
+        padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+      }
+      .bottom-tab-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 52px;
+        border: 0;
+        background: transparent;
+        color: var(--on-surface-variant);
+        font-size: 0.76rem;
+        font-weight: 700;
+        border-radius: var(--rounded);
+        cursor: pointer;
+        padding: 4px 2px;
+        transition: color var(--dur-micro), background-color var(--dur-micro);
+      }
+      .bottom-tab-btn.is-active {
+        color: var(--primary);
+        background: var(--primary-container);
+      }
+      .bottom-tab-btn svg {
+        width: 20px;
+        height: 20px;
+        stroke-width: 2.1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Masthead -->
+    <header class="hero-band">
+      <div class="hero-meta-row">
+        <span>المستكشف التفاعلي للنحو العربي • متن وشرح وتطبيقات</span>
+        <span class="hero-meta-sub">متن ابن آجروم الصنهاجي — شرح الشيخ محمد محيي الدين عبد الحميد</span>
+      </div>
+      <h1 class="title">التحفة السنية بشرح المقدمة <em>الآجرومية</em></h1>
+      <p class="hero-lede">
+        منصة مرجعية تفاعلية شاملة لأبواب الكتاب الخمسة والعشرين: تصفَّح متن الآجرومية مشكولاً مع خلاصة الشرح، وابحث فوراً في القواعد والشواهد دون التقيد بالتشكيل، واختبر علامات الإعراب الأصلية والفرعية وأعرب الجمل خطوةً بخطوة.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ مَفَاتِيحُ النَّحْوِ وَخَزَانَةُ الْإِعْرَابِ ◆</div>
+
+      <nav class="quick-nav" aria-label="التنقل السريع">
+        <div class="nav-links-group">
+          <a href="#explorer-workspace" class="nav-pill is-primary">
+            <i data-lucide="book-open" aria-hidden="true" width="18" height="18"></i>
+            <span>فهرس الأبواب والبحث</span>
+          </a>
+          <a href="#irab-matrix" class="nav-pill">
+            <i data-lucide="compass" aria-hidden="true" width="18" height="18"></i>
+            <span>مستكشف علامات الإعراب</span>
+          </a>
+          <a href="#practice-lab" class="nav-pill">
+            <i data-lucide="sparkles" aria-hidden="true" width="18" height="18"></i>
+            <span>مُختبر الإعراب والأسئلة</span>
+          </a>
+        </div>
+        <span class="badge-emerald" id="last-read-badge">ابدأ رحلتك من باب الكلام</span>
+      </nav>
+    </header>
+
+    <!-- KPI Summary Row -->
+    <section aria-label="إحصائيات التقدم والدراسة">
+      <div class="kpi-grid">
+        <article class="arch-card is-featured">
+          <span class="arch-label">هيكل الكتاب الكامل</span>
+          <div class="arch-value">25</div>
+          <span class="arch-caption">باباً موزعة على 6 أقسام</span>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">الأبواب المدروسة</span>
+          <div class="arch-value" id="kpi-studied">0 / 25</div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-studied-bar"></div>
+          </div>
+          <span class="arch-caption" id="kpi-studied-pct">0% من المنهج</span>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">نتيجة التمرينات</span>
+          <div class="arch-value" id="kpi-quiz-score">0 / 0</div>
+          <span class="arch-caption" id="kpi-quiz-caption">أسئلة مجاب عنها من بنك التمرينات</span>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">المحفوظات والملاحظات</span>
+          <div class="arch-value" id="kpi-bookmarks">0</div>
+          <span class="arch-caption" id="kpi-notes-count">0 ملاحظات مدونة</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main Searchable Explorer Workspace -->
+    <section id="explorer-workspace" aria-labelledby="workspace-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="workspace-heading">البحث والفهرس التفاعلي لأبواب التحفة السنية</h2>
+          <p class="section-subtitle">اكتب أي مصطلح نحوي أو مثال قرآني أو باب (دون حاجة لكتابة الحركات) للوصول الفوري إلى المتن والشرح والإعراب.</p>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Toggle Bar for TOC & Search -->
+      <div class="mobile-explorer-bar">
+        <button type="button" class="btn btn-primary" id="btn-mobile-toc" onclick="toggleMobileToc()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span id="lbl-mobile-toc">فهرس الأبواب (25)</span>
+        </button>
+        <button type="button" class="btn" id="btn-mobile-filters" onclick="toggleMobileFilters()">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span id="lbl-mobile-filters">البحث والتصفية</span>
+        </button>
+      </div>
+
+      <!-- Search and Filter Controls -->
+      <div class="search-toolbar is-mobile-collapsed" id="search-toolbar">
+        <div class="search-controls-row">
+          <div class="field-group">
+            <label class="field-label" for="search-input">
+              <span>البحث الفوري في المتن والشرح والأمثلة</span>
+              <span class="field-hint">(تجاهل التشكيل تلقائياً)</span>
+            </label>
+            <input
+              type="search"
+              id="search-input"
+              class="text-input"
+              placeholder="مثال: علامات الرفع، الممنوع من الصرف، نائب الفاعل، كان وأخواتها..."
+              oninput="handleSearchInput(this.value)"
+            >
+          </div>
+
+          <button type="button" class="btn" id="btn-toggle-matn" onclick="toggleMatnOnly()">
+            <i data-lucide="scroll-text" aria-hidden="true" width="18" height="18"></i>
+            <span id="label-toggle-matn">التركيز على المتن فقط</span>
+          </button>
+
+          <button type="button" class="btn" id="btn-toggle-font" onclick="toggleFontSize()">
+            <i data-lucide="type" aria-hidden="true" width="18" height="18"></i>
+            <span id="label-toggle-font">تكبير الخط</span>
+          </button>
+        </div>
+
+        <div class="filter-pills-row" role="group" aria-label="تصفية حسب القسم النحوي">
+          <button type="button" class="filter-pill is-active" data-cat="all" onclick="setCategoryFilter('all', this)">الكل (25)</button>
+          <button type="button" class="filter-pill" data-cat="intro" onclick="setCategoryFilter('intro', this)">المقدمات والكلام</button>
+          <button type="button" class="filter-pill" data-cat="irab" onclick="setCategoryFilter('irab', this)">الإعراب وعلاماته</button>
+          <button type="button" class="filter-pill" data-cat="verbs" onclick="setCategoryFilter('verbs', this)">الأفعال</button>
+          <button type="button" class="filter-pill" data-cat="marfuat" onclick="setCategoryFilter('marfuat', this)">مرفوعات الأسماء</button>
+          <button type="button" class="filter-pill" data-cat="mansubat" onclick="setCategoryFilter('mansubat', this)">منصوبات الأسماء</button>
+          <button type="button" class="filter-pill" data-cat="makhfudat" onclick="setCategoryFilter('makhfudat', this)">مخفوضات الأسماء</button>
+          <button type="button" class="filter-pill" data-cat="bookmarks" onclick="setCategoryFilter('bookmarks', this)">المحفوظات ★</button>
+        </div>
+
+        <div class="search-status-bar">
+          <span id="search-results-count">يعرض الآن جميع الأبواب (25 باباً)</span>
+          <button type="button" class="btn" id="btn-clear-search" onclick="clearSearchAndFilters()" style="display: none;">
+            مسح البحث والتصفية
+          </button>
+        </div>
+      </div>
+
+      <!-- Two-Column Study Grid -->
+      <div class="study-grid" style="margin-top: var(--space-lg);">
+        <!-- Right Column: Chapter Index -->
+        <aside class="toc-panel is-mobile-collapsed" aria-label="فهرس أبواب التحفة السنية" id="toc-container">
+          <!-- Populated dynamically -->
+        </aside>
+
+        <!-- Left Column: Active Chapter Reader -->
+        <main class="reader-panel" id="reader-panel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </main>
+      </div>
+    </section>
+
+    <!-- Interactive I'rab Signs Matrix -->
+    <section id="irab-matrix" class="tonal-band" aria-labelledby="matrix-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="matrix-heading">مستكشف علامات الإعراب الأصلية والفرعية</h2>
+          <p class="section-subtitle">
+            لخص المصنف رحمه الله علامات الإعراب في أربع أصول (الضمة، الفتحة، الكسرة، السكون) وعشر علامات تنوب عنها. اختر الحالة الإعرابية ونوع الكلمة — أو اضغط على أي خانة في الجدول الجامع — لاستعراض القاعدة والشاهد المعرب.
+          </p>
+        </div>
+        <span class="badge-brass">فصل المعربات بالحركات والحروف</span>
+      </div>
+
+      <div class="diagnostic-layout">
+        <div class="selector-panel">
+          <div class="field-group">
+            <label class="field-label" for="select-case">1. اختر الحالة الإعرابية</label>
+            <select id="select-case" class="select-input" onchange="updateIrabDiagnostic()">
+              <option value="raf">الرفع</option>
+              <option value="nasb">النصب</option>
+              <option value="khafd">الخفض (الجر)</option>
+              <option value="jazm">الجزم</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="select-wordtype">2. اختر نوع الكلمة المعربة</label>
+            <select id="select-wordtype" class="select-input" onchange="updateIrabDiagnostic()">
+              <option value="mufrad">الاسم المفرد</option>
+              <option value="taksir">جمع التكسير</option>
+              <option value="muannath">جمع المؤنث السالم</option>
+              <option value="muthanna">المثنى</option>
+              <option value="mudhakkar">جمع المذكر السالم</option>
+              <option value="asma5">الأسماء الخمسة</option>
+              <option value="mamnu">الممنوع من الصرف</option>
+              <option value="mudari_sahih">المضارع الصحيح الآخر</option>
+              <option value="mudari_mutall">المضارع المعتل الآخر</option>
+              <option value="afal5">الأفعال الخمسة</option>
+            </select>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-card-title">ضابط باب المعربات</div>
+            <p class="rule-card-body">
+              قسم يعرب بالحركات (المفرد، التكسير، المؤنث السالم، المضارع المجرد)، وقسم يعرب بالحروف (المثنى، جمع المذكر السالم، الأسماء الخمسة، الأفعال الخمسة).
+            </p>
+          </div>
+        </div>
+
+        <div class="readout-card" id="irab-readout">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="irab-table" aria-label="الجدول الجامع لعلامات الإعراب">
+          <thead>
+            <tr>
+              <th>نوع الكلمة المعربة</th>
+              <th>الرفع</th>
+              <th>النصب</th>
+              <th>الخفض (الجر)</th>
+              <th>الجزم</th>
+            </tr>
+          </thead>
+          <tbody id="irab-matrix-tbody">
+            <!-- Populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">◆ التَّطْبِيقُ الْإِعْرَابِيُّ وَمُخْتَبَرُ الْفَهْمِ ◆</div>
+
+    <!-- Interactive Practice & Sentence Parsing Lab -->
+    <section id="practice-lab" aria-labelledby="lab-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="lab-heading">مُختبر الإعراب وبنك التمرينات</h2>
+          <p class="section-subtitle">
+            تدرب على الإعراب العملي لجمل منتقاة من شواهد الكتاب، واختبر تحصيلك في أسئلة مستمدة من تمرينات التحفة السنية.
+          </p>
+        </div>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- Left/Start Card: Interactive Sentence Parser -->
+        <article class="workbench-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <h3 class="sharh-subhead" style="margin: 0;">1. المُعرِب التفاعلي للشواهد</h3>
+            <span class="badge-emerald">اضغط على أي كلمة لإعرابها</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sentence-select">اختر شاهداً نحوياً من الكتاب</label>
+            <select id="sentence-select" class="select-input" onchange="selectParserSentence(this.value)">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="sentence-tokens" id="sentence-tokens" role="group" aria-label="كلمات الجملة">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="token-detail-box" id="token-detail-box">
+            <!-- Populated dynamically -->
+          </div>
+        </article>
+
+        <!-- Right/End Card: Interactive Quiz Bank -->
+        <article class="workbench-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <h3 class="sharh-subhead" style="margin: 0;">2. بنك أسئلة التحفة السنية</h3>
+            <button type="button" class="btn" id="btn-reset-quiz" onclick="resetQuizProgress(this)">
+              إعادة ضبط الاختبار
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="quiz-category-select">تصفية الأسئلة حسب القسم</label>
+            <select id="quiz-category-select" class="select-input" onchange="setQuizCategory(this.value)">
+              <option value="all">جميع الأقسام (18 سؤالاً)</option>
+              <option value="intro">المقدمات والكلام</option>
+              <option value="irab">الإعراب وعلاماته</option>
+              <option value="verbs">الأفعال ونواصبها وجوازمها</option>
+              <option value="marfuat">مرفوعات الأسماء</option>
+              <option value="mansubat">منصوبات الأسماء</option>
+              <option value="makhfudat">مخفوضات الأسماء</option>
+            </select>
+          </div>
+
+          <div id="quiz-workbench-body" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <!-- Populated dynamically -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer & Sources -->
+    <footer class="site-footer">
+      <div>
+        <strong>المصدر العلمي:</strong> كتاب <em>التحفة السنية بشرح المقدمة الآجرومية</em> تأليف العلامة محمد محيي الدين عبد الحميد، في شرح متن <em>المقدمة الآجرومية</em> للإمام أبي عبد الله محمد بن محمد بن داود الصنهاجي (ابن آجروم).
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-tertiary" onclick="exportStudyNotes()">
+          <i data-lucide="download" aria-hidden="true" width="18" height="18"></i>
+          <span>تصدير ملاحظاتي وتقدمي</span>
+        </button>
+        <button type="button" class="btn" id="btn-reset-all" onclick="resetAllAppState(this)">
+          <span>مسح سجل الدراسة</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fixed Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="شريط التنقل السفلي">
+    <button type="button" class="bottom-tab-btn" data-nav="toc" onclick="mobileNavTo('toc')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>الفهرس</span>
+    </button>
+    <button type="button" class="bottom-tab-btn is-active" data-nav="reader" onclick="mobileNavTo('reader')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>القراءة</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-nav="matrix" onclick="mobileNavTo('matrix')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span>الإعراب</span>
+    </button>
+    <button type="button" class="bottom-tab-btn" data-nav="lab" onclick="mobileNavTo('lab')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>الأسئلة</span>
+    </button>
+  </nav>
+
+  <div class="mobile-toast" id="mobile-toast" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA: 25 Chapters of Al-Tuhfah Al-Saniyyah bi-Sharh Al-Ajurrumiyyah
+       ========================================================================= */
+    const SECTIONS = [
+      { id: `intro`, title: `القسم الأول: المقدمات والكلام` },
+      { id: `irab`, title: `القسم الثاني: الإعراب وعلاماته` },
+      { id: `verbs`, title: `القسم الثالث: الأفعال وأحكامها` },
+      { id: `marfuat`, title: `القسم الرابع: مرفوعات الأسماء` },
+      { id: `mansubat`, title: `القسم الخامس: منصوبات الأسماء` },
+      { id: `makhfudat`, title: `القسم السادس: مخفوضات الأسماء` }
+    ];
+
+    const CHAPTERS = [
+      {
+        id: `ch01`,
+        num: 1,
+        section: `intro`,
+        sectionLabel: `المقدمات والكلام`,
+        title: `باب الكلام وأقسامه`,
+        matn: `الْكَلَامُ هُوَ اللَّفْظُ الْمُرَكَّبُ الْمُفِيدُ بِالْوَضْعِ. وَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ، وَفِعْلٌ، وَحَرْفٌ جَاءَ لِمَعْنًى.`,
+        summary: `بيَّن الشارح رحمه الله أن للكلام معنيين: لغوياً واصطلاحياً. فالكلام عند النحاة لا يتحقق إلا باجتماع أربعة شروط: أن يكون لفظاً (صوتاً مشتملاً على بعض الحروف الهجائية)، ومركباً (مؤلفاً من كلمتين فأكثر)، ومفيداً (يصح السكوت عليه بحيث لا يبقى السامع منتظراً لشيء آخر)، وموضوعاً بالوضع العربي (أي بألفاظ العرب مع القصد). ثم تنقسم الكلمات التي يتركب منها الكلام إلى اسم وفعل وحرف جاء لمعنى.`,
+        rules: [
+          {
+            title: `شروط الكلام الأربعة`,
+            body: `1- اللفظ (فالإشارة والكتابة ليستا كلاماً اصطلاحاً). 2- التركيب (فالكلمة المفردة كـ«زيد» ليست كلاماً). 3- الإفادة التامة. 4- الوضع العربي والقصد.`,
+            example: `العِلْمُ نَافِعٌ — قَدْ أَفْلَحَ الْمُؤْمِنُ`
+          },
+          {
+            title: `أقسام الكلمة الثلاثة`,
+            body: `الاسم: ما دلّ على معنى في نفسه ولم يقترن بزمان. الفعل: ما دلّ على معنى في نفسه واقترن بأحد الأزمنة الثلاثة. الحرف: ما دلّ على معنى في غيره.`,
+            example: `مُحَمَّدٌ (اسم) — يَكْتُبُ (فعل) — هَلْ / فِي (حرف)`
+          }
+        ],
+        irabExamples: [
+          { word: `الْعِلْمُ`, analysis: `مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة على آخره.` },
+          { word: `نَافِعٌ`, analysis: `خبر المبتدأ مرفوع وعلامة رفعه الضمة الظاهرة على آخره.` }
+        ],
+        quickCheck: {
+          q: `أيُّ التراكيب الآتية يُعدُّ «كلاماً» في اصطلاح النحويين عند إطلاق «إِنْ قَامَ زَيْدٌ» وحدها؟`,
+          options: [
+            `كلام مفيد لأنها مركبة من ثلاث كلمات`,
+            `ليست كلاماً لأنها غير مفيدة فائدة يحسن السكوت عليها`,
+            `كلام بشرط كتابتها لا نطقها`,
+            `ليست كلاماً لأنها خالية من الحروف`
+          ],
+          correct: 1,
+          explanation: `«إن قام زيد» لفظ مركب موضوع بالوضع العربي، لكنه غير مفيد؛ لأن السامع يبقى منتظراً جواب الشرط (مثل: قمتُ معه).`
+        }
+      },
+      {
+        id: `ch02`,
+        num: 2,
+        section: `intro`,
+        sectionLabel: `المقدمات والكلام`,
+        title: `علامات الاسم`,
+        matn: `فَالِاسْمُ يُعْرَفُ بِالْخَفْضِ، وَالتَّنْوِينِ، وَدُخُولِ الْأَلِفِ وَاللَّامِ، وَحُرُوفِ الْخَفْضِ، وَهِيَ: مِنْ، وَإِلَى، وَعَنْ، وَعَلَى، وَفِي، وَرُبَّ، وَالْبَاءُ، وَالْكَافُ، وَاللَّامُ، وَحُرُوفِ الْقَسَمِ، وَهِيَ: الْوَاوُ، وَالْبَاءُ، وَالتَّاءُ.`,
+        summary: `يتميز الاسم عن أخويه الفعل والحرف بأربع علامات ذكرها المصنف: الخفض (وهو الكسرة أو ما ناب عنها في آخر الكلمة بسبب عامل)، والتنوين (نون ساكنة تتبع آخر الاسم لفظاً وتفارقه خطاً ووقفاً)، ودخول «أل» المعرفة في أوله، ودخول أحد حروف الخفض عليه ومنها حروف القسم الثلاثة. ولا يلزم اجتماعها في كلمة واحدة، بل يكفي قبول واحدة منها.`,
+        rules: [
+          {
+            title: `الخفض والتنوين والألف واللام`,
+            body: `مثل كسرة «بكرٍ» في «مررتُ ببكرٍ»، والتنوين في «محمدٌ»، ودخول «أل» في «الرجلُ». ويشمل التنوينُ تنوينَ التمكين والتنكير والمقابلة والعوض.`,
+            example: `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ`
+          },
+          {
+            title: `حروف الخفض ومعانيها`,
+            body: `«مِنْ» للابتداء، «إلى» للانتهاء، «عن» للمجاوزة، «على» للاستعلاء، «في» للظرفية، «رُبَّ» للتقليل أو التكثير، والباء للتعدية أو الاستعانة، والكاف للتشبيه، واللام للملك، وحروف القسم (الواو، الباء، التاء).`,
+            example: `وَتَاللَّهِ لَأَكِيدَنَّ أَصْنَامَكُمْ`
+          }
+        ],
+        irabExamples: [
+          { word: `سَافَرْتُ`, analysis: `فعل ماضٍ مبني على السكون لاتصاله بتاء الفاعل، والتاء ضمير متصل مبني في محل رفع فاعل.` },
+          { word: `مِنَ`, analysis: `حرف جر وخفض مبني على الفتح لالتقاء الساكنين لا محل له من الإعراب.` },
+          { word: `الْقَاهِرَةِ`, analysis: `اسم مجرور بـ«من» وعلامة جره الكسرة الظاهرة، وعرفنا اسميته بالخفض وحرف الجر و«أل».` }
+        ],
+        quickCheck: {
+          q: `اجتمعت في كلمة «الرَّحِيمِ» في البسملة ثلاث علامات من علامات الاسم، ما هي؟`,
+          options: [
+            `التنوين والواو وقد`,
+            `الخفض ودخول الألف واللام وكونه مجروراً بالتبعية`,
+            `تاء القسم والسين والتنوين`,
+            `السكون وحذف النون وأل`
+          ],
+          correct: 1,
+          explanation: `«الرَّحِيمِ» دخلت عليها الألف واللام، وظهرت في آخرها كسرة الخفض. ولا تجتمع «أل» مع التنوين في كلمة واحدة.`
+        }
+      },
+      {
+        id: `ch03`,
+        num: 3,
+        section: `intro`,
+        sectionLabel: `المقدمات والكلام`,
+        title: `علامات الفعل والحرف`,
+        matn: `وَالْفِعْلُ يُعْرَفُ بِقَدْ، وَالسِّينِ، وَسَوْفَ، وَتَاءِ التَّأْنِيثِ السَّاكِنَةِ. وَالْحَرْفُ مَا لَا يَصْلُحُ مَعَهُ دَلِيلُ الِاسْمِ وَلَا دَلِيلُ الْفِعْلِ.`,
+        summary: `يُعرف الفعل بأربع علامات: «قد» (وتدخل على الماضي للتحقيق أو التقريب، وعلى المضارع للتقليل أو التكثير)، و«السين» و«سوف» (تختصان بالمضارع للتنفيس والاستقبال، وسوف أوسع زماناً)، و«تاء التأنيث الساكنة» (تختص بالماضي للدلالة على تأنيث الفاعل). أما الحرف فعلامته عدمية: لا يقبل علامات الأسماء ولا علامات الأفعال.`,
+        rules: [
+          {
+            title: `معاني «قد» ودخولها`,
+            body: `على الماضي: للتحقيق («قَدْ أَفْلَحَ الْمُؤْمِنُونَ») أو التقريب («قَدْ قَامَتِ الصَّلَاةُ»). على المضارع: للتقليل («قد يصدق الكذوب») أو التكثير («قد ينال المجتهد بغيته»).`,
+            example: `قَدْ يَعْلَمُ اللَّهُ — قَدْ سَمِعَ اللَّهُ`
+          },
+          {
+            title: `السين وسوف وتاء التأنيث`,
+            body: `السين وسوف للمضارع خاصة. وتاء التأنيث الساكنة تلحق آخر الماضي وتُحرَّك بالكسرة لالتقاء الساكنين نحو «قَالَتِ امْرَأَتُ الْعَزِيزِ». وميز الشارح تاء الفاعل المتحركة وتاء التأنيث الساكنة.`,
+            example: `سَيَقُولُ السُّفَهَاءُ — سَوْفَ نُؤْتِيهِمْ أُجُورَهُمْ`
+          }
+        ],
+        irabExamples: [
+          { word: `قَدْ`, analysis: `حرف تحقيق مبني على السكون لا محل له من الإعراب.` },
+          { word: `أَفْلَحَ`, analysis: `فعل ماضٍ مبني على الفتح لا محل له من الإعراب.` },
+          { word: `الْمُؤْمِنُونَ`, analysis: `فاعل مرفوع وعلامة رفعه الواو نيابة عن الضمة لأنه جمع مذكر سالم.` }
+        ],
+        quickCheck: {
+          q: `بأي علامة نُميز أن كلمة «هَلْ» و«فِي» و«لَمْ» حروف لا أسماء ولا أفعال؟`,
+          options: [
+            `لأنها تُنوَّن في آخرها`,
+            `لأنها تقبل السين وسوف`,
+            `لأنها لا تقبل شيئاً من علامات الاسم ولا من علامات الفعل`,
+            `لأنها تتكون من حرفين دائماً`
+          ],
+          correct: 2,
+          explanation: `علامة الحرف خلوُّه من قبول أدلة الأسماء وأدلة الأفعال معاً، كما قال ابن آجروم.`
+        }
+      },
+      {
+        id: `ch04`,
+        num: 4,
+        section: `irab`,
+        sectionLabel: `الإعراب وعلاماته`,
+        title: `باب الإعراب والبناء وأقسامه`,
+        matn: `الْإِعْرَابُ هُوَ تَغْيِيرُ أَوَاخِرِ الْكَلِمِ لِاخْتِلَافِ الْعَوَامِلِ الدَّاخِلَةِ عَلَيْهَا لَفْظًا أَوْ تَقْدِيرًا. وَأَقْسَامُهُ أَرْبَعَةٌ: رَفْعٌ، وَنَصْبٌ، وَخَفْضٌ، وَجَزْمٌ؛ فَلِلْأَسْمَاءِ مِنْ ذَلِكَ الرَّفْعُ، وَالنَّصْبُ، وَالْخَفْضُ، وَلَا جَزْمَ فِيهَا؛ وَلِلْأَفْعَالِ مِنْ ذَلِكَ الرَّفْعُ، وَالنَّصْبُ، وَالْجَزْمُ، وَلَا خَفْضَ فِيهَا.`,
+        summary: `شرح المصنف حقيقة الإعراب بأنه أثر ظاهر أو مقدر يجلبه العامل في آخر الكلمة، وضده البناء وهو لزوم آخر الكلمة حالة واحدة لغير عامل ولا اعتلال (كـ«هؤلاءِ» و«حيثُ» و«كمْ»). وبيَّن أن التقدير يكون لثلاثة أسباب: التعذر (الألف)، والثقل (الواو والياء)، واشتغال المحل بحركة المناسبة (الاسم المضاف لياء المتكلم).`,
+        rules: [
+          {
+            title: `موانع ظهور الإعراب (التقديري)`,
+            body: `1- التعذر: في المعتل بالألف («الفتى»، «يخشى») فتقدر الحركات الثلاث. 2- الثقل: في المنقوص بالياء («القاضي») والمضارع بالواو أو الياء («يدعو»، «يرمي») فتقدر الضمة والكسرة وتظهر الفتحة لخفتها. 3- اشتغال المحل بحركة المناسبة («غلامي»).`,
+            example: `حَضَرَ الْفَتَى وَالْقَاضِي وَغُلَامِي`
+          },
+          {
+            title: `توزيع أقسام الإعراب الأربعة`,
+            body: `يشترك الاسم والفعل المضارع في الرفع والنصب. ويختص الاسم بالخفض (الجر)، ويختص الفعل المضارع بالجزم.`,
+            example: `يَكْتُبُ (مرفوع) — لَنْ يَكْتُبَ (منصوب) — لَمْ يَكْتُبْ (مجزوم)`
+          }
+        ],
+        irabExamples: [
+          { word: `حَضَرَ`, analysis: `فعل ماضٍ مبني على الفتح لا محل له من الإعراب.` },
+          { word: `الْفَتَى`, analysis: `فاعل مرفوع وعلامة رفعه ضمة مقدرة على الألف منع من ظهورها التعذر.` },
+          { word: `رَأَيْتُ الْقَاضِيَ`, analysis: `الْقَاضِيَ: مفعول به منصوب وعلامة نصبه الفتحة الظاهرة على آخره لخفتها.` }
+        ],
+        quickCheck: {
+          q: `ما السبب في تقدير الضمة على آخر كلمة «الْقَاضِي» في قولنا: «جاء القاضي»؟`,
+          options: [
+            `التعذر`,
+            `الثقل`,
+            `اشتغال المحل بحركة المناسبة`,
+            `البناء على السكون`
+          ],
+          correct: 1,
+          explanation: `الياء في الاسم المنقوص (القاضي) تقبل الضمة والكسرة بثقل، لذا تُقدَّر الضمة والكسرة للثقل، بينما تظهر الفتحة لخفتها.`
+        }
+      },
+      {
+        id: `ch05`,
+        num: 5,
+        section: `irab`,
+        sectionLabel: `الإعراب وعلاماته`,
+        title: `علامات الرفع الأربع`,
+        matn: `لِلرَّفْعِ أَرْبَعُ عَلَامَاتٍ: الضَّمَّةُ، وَالْوَاوُ، وَالْأَلِفُ، وَالنُّونُ. فَأَمَّا الضَّمَّةُ فَتَكُونُ عَلَامَةً لِلرَّفْعِ فِي أَرْبَعَةِ مَوَاضِعَ: فِي الِاسْمِ الْمُفْرَدِ، وَجَمْعِ التَّكْسِيرِ، وَجَمْعِ الْمُؤَنَّثِ السَّالِمِ، وَالْفِعْلِ الْمُضَارِعِ الَّذِي لَمْ يَتَّصِلْ بِآخِرِهِ شَيْءٌ.`,
+        summary: `الضمة هي العلامة الأصلية للرفع، وتنوب عنها ثلاث علامات: الواو (في جمع المذكر السالم والأسماء الخمسة: أبوك، أخوك، حموك، فوك، ذو مال)، والألف (في المثنى)، وثبوت النون (في الأفعال الخمسة). واشترط الشارح في الأسماء الخمسة أربعة شروط عامة: أن تكون مفردة، مكبرة، مضافة، وإضافتها لغير ياء المتكلم، وزاد شرطين لـ«فوك» (خلوها من الميم) و«ذو» (أن تكون بمعنى صاحب وتضاف لاسم جنس ظاهر).`,
+        rules: [
+          {
+            title: `مواضع الضمة الأربعة`,
+            body: `1- الاسم المفرد (ما ليس مثنى ولا مجموعاً ولا ملحقاً بهما ولا من الأسماء الخمسة). 2- جمع التكسير (ما دل على أكثر من اثنين مع تغير صيغة مفرده). 3- جمع المؤنث السالم (ما جمع بألف وتاء مزيدتين). 4- المضارع الذي لم يتصل بآخره ألف اثنين أو واو جماعة أو ياء مخاطبة أو نون توكيد أو نسوة.`,
+            example: `حَضَرَ مُحَمَّدٌ وَالرِّجَالُ وَالْمُسْلِمَاتُ وَيَقْرَأُ`
+          },
+          {
+            title: `نيابة الواو والألف وثبوت النون`,
+            body: `الواو في: «قَدْ أَفْلَحَ الْمُؤْمِنُونَ» و«جَاءَ أَبُوكَ». والألف في: «جَاءَ الصَّدِيقَانِ». وثبوت النون في الأفعال الخمسة: كل مضارع اتصل به ألف الاثنين أو واو الجماعة أو ياء المخاطبة.`,
+            example: `أَبُوكَ ذُو عِلْمٍ — الطَّالِبَانِ يَكْتُبَانِ`
+          }
+        ],
+        irabExamples: [
+          { word: `أَخُوكَ`, analysis: `مبتدأ مرفوع وعلامة رفعه الواو نيابة عن الضمة لأنه من الأسماء الخمسة، والكاف ضمير متصل مبني في محل جر مضاف إليه.` },
+          { word: `ذُو`, analysis: `خبر مرفوع وعلامة رفعه الواو نيابة عن الضمة لأنه من الأسماء الخمسة، وهو مضاف.` },
+          { word: `فَضْلٍ`, analysis: `مضاف إليه مجرور وعلامة جره الكسرة الظاهرة.` }
+        ],
+        quickCheck: {
+          q: `ما علامة رفع كلمة «أَخِي» في قولنا: «حضر أخي»؟`,
+          options: [
+            `الواو لأنه من الأسماء الخمسة`,
+            `الضمة المقدرة لاشتغال المحل بحركة المناسبة`,
+            `الألف لأنه مثنى`,
+            `الضمة الظاهرة`
+          ],
+          correct: 1,
+          explanation: `فقدَ لفظ «أخي» شرطاً من شروط الأسماء الخمسة وهو أن تكون إضافته إلى غير ياء المتكلم، فيُعرب بالحركات المقدرة لا بالحروف.`
+        }
+      },
+      {
+        id: `ch06`,
+        num: 6,
+        section: `irab`,
+        sectionLabel: `الإعراب وعلاماته`,
+        title: `علامات النصب الخمس`,
+        matn: `وَلِلنَّصْبِ خَمْسُ عَلَامَاتٍ: الْفَتْحَةُ، وَالْأَلِفُ، وَالْكَسْرَةُ، وَالْيَاءُ، وَحَذْفُ النُّونِ. فَأَمَّا الْفَتْحَةُ فَتَكُونُ عَلَامَةً لِلنَّصْبِ فِي ثَلَاثَةِ مَوَاضِعَ: فِي الِاسْمِ الْمُفْرَدِ، وَجَمْعِ التَّكْسِيرِ، وَالْفِعْلِ الْمُضَارِعِ إِذَا دَخَلَ عَلَيْهِ نَاصِبٌ وَلَمْ يَتَّصِلْ بِآخِرِهِ شَيْءٌ.`,
+        summary: `الفتحة هي علامة النصب الأصلية، وتنوب عنها أربع علامات: الألف في الأسماء الخمسة («رأيتُ أباك»)، والكسرة في جمع المؤنث السالم («خلق الله السماواتِ»)، والياء في المثنى (مفتوح ما قبلها مكسور ما بعدها: «رأيتُ الرجلَيْنِ») وجمع المذكر السالم (مكسور ما قبلها مفتوح ما بعدها: «أكرمتُ المجتهدِينَ»)، وحذف النون في الأفعال الخمسة.`,
+        rules: [
+          {
+            title: `نصب جمع المؤنث السالم بالكسرة`,
+            body: `هو الموضع الوحيد في العربية الذي تنوب فيه الكسرة عن الفتحة في النصب. فانتبه ألا تقع في نصب «المسلماتِ» بالفتحة.`,
+            example: `إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ`
+          },
+          {
+            title: `الفرق بين ياء المثنى وياء جمع المذكر`,
+            body: `في المثنى: يُفتح ما قبل الياء وتُكسر النون («مُسْلِمَيْنِ»). في جمع المذكر السالم: يُكسر ما قبل الياء وتُفتح النون («مُسْلِمِينَ»).`,
+            example: `أَكْرَمْتُ الْمُعَلِّمَيْنِ — أَكْرَمْتُ الْمُعَلِّمِينَ`
+          }
+        ],
+        irabExamples: [
+          { word: `لَنْ`, analysis: `حرف نفي ونصب واستقبال مبني على السكون.` },
+          { word: `يَنْجَحُوا`, analysis: `فعل مضارع منصوب بـ«لن» وعلامة نصبه حذف النون نيابة عن الفتحة لأنه من الأفعال الخمسة، والواو فاعل.` },
+          { word: `أَبَاكَ`, analysis: `في «أكرمت أباك»: مفعول به منصوب بالألف نيابة عن الفتحة لأنه من الأسماء الخمسة.` }
+        ],
+        quickCheck: {
+          q: `ما علامة نصب كلمة «السَّيِّئَاتِ» في قوله تعالى: ﴿إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ﴾؟`,
+          options: [
+            `الفتحة المقدرة`,
+            `الياء نيابة عن الفتحة`,
+            `الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم`,
+            `حذف النون`
+          ],
+          correct: 2,
+          explanation: `جمع المؤنث السالم يُنصب بالكسرة نيابة عن الفتحة، وهنا «الحسناتِ» اسم إن منصوب بالكسرة، و«السيئاتِ» مفعول به منصوب بالكسرة.`
+        }
+      },
+      {
+        id: `ch07`,
+        num: 7,
+        section: `irab`,
+        sectionLabel: `الإعراب وعلاماته`,
+        title: `علامات الخفض الثلاث والممنوع من الصرف`,
+        matn: `وَلِلْخَفْضِ ثَلَاثُ عَلَامَاتٍ: الْكَسْرَةُ، وَالْيَاءُ، وَالْفَتْحَةُ. فَأَمَّا الْكَسْرَةُ فَتَكُونُ عَلَامَةً لِلْخَفْضِ فِي ثَلَاثَةِ مَوَاضِعَ: فِي الِاسْمِ الْمُفْرَدِ الْمُنْصَرِفِ، وَجَمْعِ التَّكْسِيرِ الْمُنْصَرِفِ، وَجَمْعِ الْمُؤَنَّثِ السَّالِمِ.`,
+        summary: `الكسرة أصل في الخفض، وتنوب عنها الياء (في الأسماء الخمسة، والمثنى، وجمع المذكر السالم)، والفتحة في الاسم الذي لا ينصرف (الممنوع من الصرف). وقد بسط الشارح باب الممنوع من الصرف فذكر أن المانع من الصرف إما علة واحدة تقوم مقام علتين (ألف التأنيث المقصورة أو الممدودة، وصيغة منتهى الجموع نحو مساجد ومصابيح)، وإما علتان: العلمية أو الوصفية مع إحدى العلل الست المعتبرة.`,
+        rules: [
+          {
+            title: `الممنوع من الصرف ومتى يُجر بالكسرة`,
+            body: `الاسم الذي لا يدخله التنوين، ويُخفض بالفتحة نيابة عن الكسرة بشرطين: ألا يقترن بـ«أل»، وألا يضاف إلى ما بعده. فإن اقترن بأل أو أضيف خُفض بالكسرة على الأصل («فِي أَحْسَنِ تَقْوِيمٍ»، «بِالْمَسَاجِدِ»).`,
+            example: `مَرَرْتُ بِإِبْرَاهِيمَ وَصَلَّيْتُ فِي مَسَاجِدَ كَثِيرَةٍ`
+          },
+          {
+            title: `العلل المانعة من الصرف مع العلمية`,
+            body: `العلمية مع: التأنيث (فاطمة)، أو العجمة (إبراهيم)، أو التركيب المزجي (بعلبك)، أو زيادة الألف والنون (عثمان)، أو وزن الفعل (أحمد)، أو العدل (عمر).`,
+            example: `رَضِيَ اللَّهُ عَنْ عُمَرَ وَعُثْمَانَ`
+          }
+        ],
+        irabExamples: [
+          { word: `عَنْ`, analysis: `حرف جر مبني على السكون لا محل له من الإعراب.` },
+          { word: `عُمَرَ`, analysis: `اسم مجرور بـ«عن» وعلامة جره الفتحة نيابة عن الكسرة لأنه اسم لا ينصرف للعلمية والعدل.` },
+          { word: `مَسَاجِدَ`, analysis: `في «صليت في مساجدَ»: اسم مجرور بالفتحة نيابة عن الكسرة لصيغة منتهى الجموع.` }
+        ],
+        quickCheck: {
+          q: `متى يُخفض الاسم الممنوع من الصرف مثل «مَسَاجِد» بالكسرة الظاهرة بدل الفتحة؟`,
+          options: [
+            `إذا كان نكرة مجردة`,
+            `إذا اقترن بـ«أل» أو أُضيف إلى ما بعده`,
+            `إذا سُبق بحرف القسم`,
+            `إذا وقع في أول الجملة`
+          ],
+          correct: 1,
+          explanation: `قال الشارح: «وإنما يُخفض الممنوع من الصرف بالفتحة بشرط أن يخلو من أل وألا يُضاف، نحو: صليت في مساجدِ المدينةِ».`
+        }
+      },
+      {
+        id: `ch08`,
+        num: 8,
+        section: `irab`,
+        sectionLabel: `الإعراب وعلاماته`,
+        title: `علامات الجزم وفصل المعربات`,
+        matn: `وَلِلْجَزْمِ عَلَامَتَانِ: السُّكُونُ، وَالْحَذْفُ. فَأَمَّا السُّكُونُ فَيَكُونُ عَلَامَةً لِلْجَزْمِ فِي الْفِعْلِ الْمُضَارِعِ الصَّحِيحِ الْآخِرِ. وَأَمَّا الْحَذْفُ فَيَكُونُ عَلَامَةً لِلْجَزْمِ فِي الْفِعْلِ الْمُضَارِعِ الْمُعْتَلِّ الْآخِرِ، وَفِي الْأَفْعَالِ الْخَمْسَةِ الَّتِي رَفْعُهَا بِثَبَاتِ النُّونِ.`,
+        summary: `اختتم المصنف أبواب العلامات ببيان الجزم (الذي يختص بالمضارع)، فعلامته الأصلية السكون في الصحيح الآخر (كـ«لم يلدْ ولم يولدْ»)، وينوب عنه الحذف في موضعين: حذف حرف العلة (الألف أو الواو أو الياء مع بقاء الحركة دليلاً على المحذوف)، وحذف النون في الأفعال الخمسة. ثم عقَّب بفصل «المعربات» الجامع لما سبق في قسمين: ما يُعرب بالحركات، وما يُعرب بالحروف.`,
+        rules: [
+          {
+            title: `جزم المضارع المعتل الآخر`,
+            body: `تُحذف الألف وتبقى الفتحة قبلها دليلاً عليها («لَمْ يَخْشَ»)، وتُحذف الواو وتبقى الضمة («لَمْ يَدْعُ»)، وتُحذف الياء وتبقى الكسرة («لَمْ يَرْمِ»).`,
+            example: `وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ`
+          },
+          {
+            title: `خلاصة فصل المعربات`,
+            body: `المعربات بالحركات: 4 أنواع (خرجت عن الأصل في 3 أشياء: جمع المؤنث ينصب بالكسرة، الممنوع من الصرف يخفض بالفتحة، والمضارع المعتل يجزم بحذف آخره). والمعربات بالحروف: 4 أنواع (المثنى، جمع المذكر، الأسماء الخمسة، الأفعال الخمسة).`,
+            example: `لَمْ يَكْتُبُوا — لَمْ تَكْتُبِي — لَمْ يَدْعُ`
+          }
+        ],
+        irabExamples: [
+          { word: `لَمْ`, analysis: `حرف نفي وجزم وقلب مبني على السكون.` },
+          { word: `يَدْعُ`, analysis: `فعل مضارع مجزوم بـ«لم» وعلامة جزمه حذف الواو من آخره والضمة قبلها دليل عليها.` }
+        ],
+        quickCheck: {
+          q: `ما علامة جزم الفعل «يَرْمِ» في جملة «لَمْ يَرْمِ اللاعبُ الكرةَ»؟`,
+          options: [
+            `الكسرة الظاهرة`,
+            `السكون المقدر`,
+            `حذف الياء من آخره نيابة عن السكون`,
+            `حذف النون`
+          ],
+          correct: 2,
+          explanation: `أصل الفعل «يرمي» معتل الآخر بالياء، فلما جُزم بـ«لم» حُذف حرف العلة وبقيت الكسرة دليلاً على الياء المحذوفة.`
+        }
+      },
+      {
+        id: `ch09`,
+        num: 9,
+        section: `verbs`,
+        sectionLabel: `الأفعال وأحكامها`,
+        title: `باب الأفعال: الماضي والأمر والمضارع`,
+        matn: `الْأَفْعَالُ ثَلَاثَةٌ: مَاضٍ، وَمُضَارِعٌ، وَأَمْرٌ، نَحْوُ: ضَرَبَ، وَيَضْرِبُ، وَاضْرِبْ. فَالْمَاضِي مَفْتُوحُ الْآخِرِ أَبَدًا. وَالْأَمْرُ مَجْزُومٌ أَبَدًا. وَالْمُضَارِعُ مَا كَانَ فِي أَوَّلِهِ إِحْدَى الزَّوَائِدِ الْأَرْبَعِ الَّتِي يَجْمَعُهَا قَوْلُكَ «أَنَيْتُ»، وَهُوَ مَرْفُوعٌ أَبَدًا حَتَّى يَدْخُلَ عَلَيْهِ نَاصِبٌ أَوْ جَازِمٌ.`,
+        summary: `فصَّل الشارح أحكام الأفعال الثلاثة: فالماضي مبني على الفتح الظاهر («ضَرَبَ») أو المقدر للتعذر («دَعَا») أو للمناسبة لاتصاله بواو الجماعة («ضَرَبُوا») أو كراهة توالي أربع متحركات لاتصاله بضمير رفع متحرك («ضَرَبْتُ»). والأمر عند المحققين مبني على ما يجزم به مضارعه (السكون، أو حذف حرف العلة، أو حذف النون). والمضارع مبدوء بأحد حروف «أنيت» معرب مرفوع ما لم يسبقه ناصب أو جازم، إلا إذا اتصلت به نون التوكيد (فيُبنى على الفتح) أو نون النسوة (فيُبنى على السكون).`,
+        rules: [
+          {
+            title: `حالات بناء الفعل الماضي`,
+            body: `على الفتح الظاهر (لم يتصل به شيء أو اتصلت به تاء التأنيث أو ألف الاثنين)، أو الفتح المقدر (لاتصاله بواو الجماعة أو ضمير رفع متحرك أو اعتلال آخره بالألف).`,
+            example: `كَتَبَ — كَتَبَتْ — كَتَبُوا — كَتَبْتُ`
+          },
+          {
+            title: `أحوال بناء فعل الأمر`,
+            body: `يبنى على السكون إذا كان صحيح الآخر («اكْتُبْ»)، وعلى حذف حرف العلة إذا كان معتل الآخر («ادْعُ»، «اخْشَ»)، وعلى حذف النون إذا اتصلت به ألف الاثنين أو واو الجماعة أو ياء المخاطبة («اكْتُبَا»، «اكْتُبُوا»، «اكْتُبِي»).`,
+            example: `ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ`
+          }
+        ],
+        irabExamples: [
+          { word: `اذْهَبَا`, analysis: `فعل أمر مبني على حذف النون لأن مضارعه من الأفعال الخمسة، والألف ضمير متصل في محل رفع فاعل.` },
+          { word: `يَقْرَأُ`, analysis: `فعل مضارع مرفوع لتجرده عن الناصب والجازم وعلامة رفعه الضمة الظاهرة.` }
+        ],
+        quickCheck: {
+          q: `على ماذا يُبنى فعل الأمر «ادْعُ»؟`,
+          options: [
+            `على الضمة الظاهرة`,
+            `على السكون المقدر`,
+            `على حذف حرف العلة (الواو)`,
+            `على الفتح`
+          ],
+          correct: 2,
+          explanation: `الأمر يُبنى على ما يُجزم به مضارعه، ومضارع «ادعُ» هو «يدعو» مجزومه «لم يدعُ» بحذف الواو.`
+        }
+      },
+      {
+        id: `ch10`,
+        num: 10,
+        section: `verbs`,
+        sectionLabel: `الأفعال وأحكامها`,
+        title: `نواصب الفعل المضارع العشرة`,
+        matn: `فَالنَّوَاصِبُ عَشَرَةٌ، وَهِيَ: أَنْ، وَلَنْ، وَإِذَنْ، وَكَيْ، وَلَامُ كَيْ، وَلَامُ الْجُحُودِ، وَحَتَّى، وَالْجَوَابُ بِالْفَاءِ وَالْوَاوِ، وَأَوْ.`,
+        summary: `بيَّن العلامة محمد محيي الدين تقسيم هذه الأدوات العشرة إلى ثلاثة أقسام: (1) أربعة تنصب بنفسها: «أنْ» المصدرية، «لنْ» للنفي والاستقبال، «إذنْ» بشروطها الثلاثة (تصدُّرها في الجواب، دلالة الفعل على الاستقبال، عدم الفصل بغير القسم أو لا النافية)، و«كي» المصدرية. (2) أداة تنصب بـ«أن» مضمرة جوازاً: «لام كي» (لام التعليل). (3) خمس أدوات تنصب بـ«أن» مضمرة وجوباً: «لام الجحود» المسبوقة بكون منفي، و«حتى» بمعنى إلى أو كي، وفاء السببية، وواو المعية (المسبوقتان بنفي أو طلب محض)، و«أو» بمعنى إلى أو إلا.`,
+        rules: [
+          {
+            title: `الأربعة الناصبة بنفسها`,
+            body: `أنْ («أَطْمَعُ أَنْ يَغْفِرَ لِي»)، لنْ («لَنْ نَبْرَحَ»)، إذنْ («إِذَنْ تَنْجَحَ» لمن قال سأجتهد)، وكيْ («لِكَيْلَا تَأْسَوْا»).`,
+            example: `لَنْ تَنَالُوا الْبِرَّ حَتَّىٰ تُنْفِقُوا`
+          },
+          {
+            title: `إضمار «أن» وجوباً بعد لام الجحود والفاء والواو`,
+            body: `لام الجحود تُسبق دائماً بـ«ما كان» أو «لم يكن» («وَمَا كَانَ اللَّهُ لِيُعَذِّبَهُمْ»). والفاء والواو يُشترط لسبك النصب بعدهما أن يسبقهما نفي محض أو طلب (أمر، نهي، دعاء، استفهام، عرض، تحضيض، تمنٍ، رجاء).`,
+            example: `لَا تَنْهَ عَنْ خُلُقٍ وَتَأْتِيَ مِثْلَهُ`
+          }
+        ],
+        irabExamples: [
+          { word: `لِيُعَذِّبَهُمْ`, analysis: `اللام لام الجحود، و«يعذبَ» فعل مضارع منصوب بأن مضمرة وجوباً بعد لام الجحود وعلامة نصبه الفتحة، والهاء مفعول به.` },
+          { word: `حَتَّىٰ تُنْفِقُوا`, analysis: `حتى حرف غاية وجر، و«تنفقوا» مضارع منصوب بأن مضمرة وجوباً وعلامة نصبه حذف النون.` }
+        ],
+        quickCheck: {
+          q: `ما علامة التمييز بين «لام كي» و«لام الجحود»؟`,
+          options: [
+            `لام كي تدخل على الأسماء فقط`,
+            `لام الجحود تُسبق دائماً بكونٍ منفي مثل «ما كان» أو «لم يكن»`,
+            `لام الجحود تجزم المضارع`,
+            `لا فرق بينهما في الشروط`
+          ],
+          correct: 1,
+          explanation: `علامة لام الجحود أن يسبقها كون منفي ماضٍ أو مضارع، نحو: «ما كان المؤمنُ ليخونَ» و«لم يكن الله ليغفرَ لهم».`
+        }
+      },
+      {
+        id: `ch11`,
+        num: 11,
+        section: `verbs`,
+        sectionLabel: `الأفعال وأحكامها`,
+        title: `جوازم الفعل المضارع الثمانية عشر`,
+        matn: `وَالْجَوَازِمُ ثَمَانِيَةَ عَشَرَ، وَهِيَ: لَمْ، وَلَمَّا، وَأَلَمْ، وَأَلَمَّا، وَلَامُ الْأَمْرِ وَالدُّعَاءِ، وَ«لَا» فِي النَّهْيِ وَالدُّعَاءِ، وَإِنْ، وَمَا، وَمَنْ، وَمَهْمَا، وَإِذْمَا، وَأَيٌّ، وَمَتَى، وَأَيَّانَ، وَأَيْنَ، وَأَنَّى، وَحَيْثُمَا، وَكَيْفَمَا، وَإِذَا فِي الشِّعْرِ خَاصَّةً.`,
+        summary: `تنقسم الجوازم الثمانية عشر إلى قسمين: الأول: ستة أحرف تجزم فعلاً واحداً («لم» و«لمَّا» للنفي والجزم والقلب، و«ألم» و«ألما» وهما لم ولمّا دخلت عليهما همزة التقرير، ولام الأمر والدعاء، ولا في النهي والدعاء). الثاني: اثنا عشر أداة تجزم فعلين (فعل الشرط وجواب الشرط وجزائه)، منها حرفان («إنْ» و«إذما») وعشرة أسماء (من، ما، مهما، أي، متى، أيان، أين، أنى، حيثما، كيفما) إضافة إلى «إذا» في الشعر خاصة.`,
+        rules: [
+          {
+            title: `الأدوات الست الجازمة لفعل واحد`,
+            body: `تكون «اللام» و«لا» للأمر والنهي إذا كانا من الأعلى للأدنى («لِيُنْفِقْ ذُو سَعَةٍ»، «لَا تَحْزَنْ»)، وللدعاء إذا كانا من الأدنى للأعلى («رَبَّنَا لَا تُؤَاخِذْنَا»).`,
+            example: `أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ`
+          },
+          {
+            title: `أدوات الشرط الجازمة لفعلين`,
+            body: `تجزم فعلين: الأول فعل الشرط والثاني جوابه وجزاؤه، ومنها أسماء الزمان (متى، أيان)، والمكان (أين، أنى، حيثما)، والعاقل (من)، وغير العاقل (ما، مهما)، والحال (كيفما)، وما يصلح للجميع بحسب المضاف إليه (أيّ).`,
+            example: `مَنْ يَعْمَلْ سُوءًا يُجْزَ بِهِ`
+          }
+        ],
+        irabExamples: [
+          { word: `مَنْ`, analysis: `اسم شرط جازم مبني على السكون في محل رفع مبتدأ.` },
+          { word: `يَعْمَلْ`, analysis: `فعل مضارع فعل الشرط مجزوم بـ«من» وعلامة جزمه السكون.` },
+          { word: `يُجْزَ`, analysis: `فعل مضارع جواب الشرط مجزوم وعلامة جزمه حذف الألف والفتحة قبلها دليل عليها.` }
+        ],
+        quickCheck: {
+          q: `كم فعلاً تجزمه «لَمَّا» في قوله تعالى: ﴿بَلْ لَمَّا يَذُوقُوا عَذَابِ﴾؟`,
+          options: [
+            `تجزم فعلين`,
+            `تجزم فعلاً واحداً`,
+            `تنصب المضارع`,
+            `لا عمل لها هنا`
+          ],
+          correct: 1,
+          explanation: `«لَمَّا» النافية من الأدوات الست التي تجزم فعلاً واحداً، وعلامة جزم «يذوقوا» هنا حذف النون.`
+        }
+      },
+      {
+        id: `ch12`,
+        num: 12,
+        section: `marfuat`,
+        sectionLabel: `مرفوعات الأسماء`,
+        title: `باب الفاعل (الظاهر والمضمر)`,
+        matn: `الْفَاعِلُ هُوَ الِاسْمُ الْمَرْفُوعُ الْمَذْكُورُ قَبْلَهُ فِعْلُهُ، وَهُوَ عَلَى قِسْمَيْنِ: ظَاهِرٍ، وَمُضْمَرٍ.`,
+        summary: `بدأ المصنف مرفوعات الأسماء السبعة بالفاعل (لأنه عمدة الجملة الفعلية). فالفاعل هو الاسم الصريح أو المؤول بالصريح الذي أسند إليه فعل تام أو شبه فعل مقدم عليه على جهة قيامه به أو اتصافه به. وهو قسمان: ظاهر (يشمل المفرد والمثنى والجمع بأنواعه، مع مذكر ومؤنث)، ومضمر (اثنا عشر ضميراً متصلاً أو مستتراً للمتكلم والمخاطب والغائب).`,
+        rules: [
+          {
+            title: `حكم الفعل مع الفاعل الظاهر`,
+            body: `يلزم الفعلُ صيغةَ الإفراد دائماً وإن كان الفاعل مثنى أو جمعاً على اللغة الفصحى («قامَ الزيدانِ»، «قامَ الزيدونَ»)، وتلحقه تاء التأنيث الساكنة إن كان الفاعل مؤنثاً حقيقياً متصلاً («قامتْ هندٌ»).`,
+            example: `جَاءَ الرَّجُلَانِ — قَامَتِ الْمُسْلِمَاتُ`
+          },
+          {
+            title: `الفاعل المضمر الاثنا عشر`,
+            body: `ضربْتُ (للمتكلم)، ضربْنا (للمتكلم ومعه غيره أو المعظم نفسه)، ضربْتَ، ضربْتِ، ضربْتُما، ضربْتُمْ، ضربْتُنَّ، ضربَ (هو مستتر)، ضربَتْ (هي)، ضربا، ضربُوا، ضربْنَ.`,
+            example: `فَهِمْتُ الدَّرْسَ — الطُّلَّابُ اجْتَهَدُوا`
+          }
+        ],
+        irabExamples: [
+          { word: `قَامَ`, analysis: `فعل ماضٍ مبني على الفتح.` },
+          { word: `الزَّيْدَانِ`, analysis: `فاعل مرفوع وعلامة رفعه الألف نيابة عن الضمة لأنه مثنى.` }
+        ],
+        quickCheck: {
+          q: `في جملة «الْمُجْتَهِدُونَ تَفَوَّقُوا»، أين الفاعل؟`,
+          options: [
+            `المجتهدون`,
+            `ضمير مستتر تقديره هم`,
+            `واو الجماعة المتصلة بالفعل «تفوقوا»`,
+            `لا يوجد فاعل في الجملة`
+          ],
+          correct: 2,
+          explanation: `الفاعل لا يتقدم على فعله؛ فـ«المجتهدون» مبتدأ، والفاعل هو «واو الجماعة» الضمير المتصل في «تفوقوا».`
+        }
+      },
+      {
+        id: `ch13`,
+        num: 13,
+        section: `marfuat`,
+        sectionLabel: `مرفوعات الأسماء`,
+        title: `المفعول الذي لم يُسمَّ فاعله (نائب الفاعل)`,
+        matn: `وَهُوَ الِاسْمُ الْمَرْفُوعُ الَّذِي لَمْ يُذْكَرْ مَعَهُ فَاعِلُهُ. فَإِنْ كَانَ الْفِعْلُ مَاضِيًا ضُمَّ أَوَّلُهُ وَكُسِرَ مَا قَبْلَ آخِرِهِ، وَإِنْ كَانَ مُضَارِعًا ضُمَّ أَوَّلُهُ وَفُتِحَ مَا قَبْلَ آخِرِهِ.`,
+        summary: `قد يُحذف الفاعل لغرض لفظي أو معنوي (كالعلم به أو الجهل به أو الرغبة في الإيجاز)، فيُقام المفعول به (أو الجار والمجرور أو الظرف أو المصدر) مقامه ويأخذ أحكامه: يصير مرفوعاً بعد أن كان منصوباً، وعمدة بعد أن كان فضلة، ويتغير بناء الفعل معه للمجهول. وينقسم نائب الفاعل مثل الفاعل إلى ظاهر ومضمر اثني عشر ضميراً.`,
+        rules: [
+          {
+            title: `تغيير صيغة الفعل عند البناء للمجهول`,
+            body: `في الماضي: يُضم أوله ويُكسر ما قبل آخره («كُتِبَ»، «اسْتُخْرِجَ»). في المضارع: يُضم أوله ويُفتح ما قبل آخره («يُكْتَبُ»، «يُسْتَخْرَجُ»).`,
+            example: `خُلِقَ الْإِنْسَانُ ضَعِيفًا — يُكْرَمُ الْمُجْتَهِدُ`
+          },
+          {
+            title: `أقسام نائب الفاعل`,
+            body: `ظاهر نحو «ضُرِبَ زيدٌ»، ومضمر نحو «ضُرِبْتُ» و«ضُرِبْنَا» و«ضُرِبُوا» و«أُكْرِمَ» (مستتر).`,
+            example: `قُضِيَ الْأَمْرُ — نُصِرْنَا بِفَضْلِ اللَّهِ`
+          }
+        ],
+        irabExamples: [
+          { word: `يُحْتَرَمُ`, analysis: `فعل مضارع مبني للمجهول مرفوع وعلامة رفعه الضمة الظاهرة.` },
+          { word: `الْعُلَمَاءُ`, analysis: `نائب فاعل مرفوع وعلامة رفعه الضمة الظاهرة.` }
+        ],
+        quickCheck: {
+          q: `كيف يُبنى الفعل المضارع «يَسْتَعْمِلُ» للمجهول؟`,
+          options: [
+            `يُسْتَعْمِلُ (بكسر الميم)`,
+            `يُسْتَعْمَلُ (بضم أوله وفتح ما قبل آخره)`,
+            `اُسْتُعْمِلَ`,
+            `يَسْتَعْمَلُ`
+          ],
+          correct: 1,
+          explanation: `القاعدة في المضارع عند بنائه لما لم يُسمَّ فاعله: ضم أوله وفتح ما قبل آخره.`
+        }
+      },
+      {
+        id: `ch14`,
+        num: 14,
+        section: `marfuat`,
+        sectionLabel: `مرفوعات الأسماء`,
+        title: `باب المبتدأ والخبر`,
+        matn: `الْمُبْتَدَأُ هُوَ الِاسْمُ الْمَرْفُوعُ الْعَارِي عَنِ الْعَوَامِلِ اللَّفْظِيَّةِ. وَالْخَبَرُ هُوَ الِاسْمُ الْمَرْفُوعُ الْمُسْنَدُ إِلَيْهِ، نَحْوُ قَوْلِكَ: زَيْدٌ قَائِمٌ، وَالزَّيْدَانِ قَائِمَانِ، وَالزَّيْدُونَ قَائِمُونَ.`,
+        summary: `المبتدأ هو الاسم المرفوع بالابتداء (عامل معنوي) المجرد عن العوامل اللفظية (ككان وإنَّ وظنّ)، والخبر هو الجزء المتم الفائدة معه. وينقسم المبتدأ إلى ظاهر ومضمر (الضمائر المنفصلة الاثنا عشر: أنا، نحن، أنتَ، أنتِ، أنتما، أنتم، أنتن، هو، هي، هما، هم، هن). وينقسم الخبر إلى مفرد (ما ليس جملة ولا شبه جملة) وغير مفرد (أربعة أشياء: الجملة الاسمية، والجملة الفعلية، والجار والمجرور، والظرف).`,
+        rules: [
+          {
+            title: `أقسام الخبر المفرد وغير المفرد`,
+            body: `المفرد: نحو «الزيدون قائمون» (نعم، المثنى والجمع في باب الخبر يُسميان مفرداً لأنهما ليسا جملة). غير المفرد: الجملة الاسمية («زيدٌ جاريته ذاهبةٌ»)، والجملة الفعلية («زيدٌ قام أبوه»)، والجار والمجرور («زيدٌ في الدار»)، والظرف («زيدٌ عندك»).`,
+            example: `الْعِلْمُ نُورٌ — مُحَمَّدٌ يَطْلُبُ الْعِلْمَ`
+          },
+          {
+            title: `الرابط في الخبر الجملة`,
+            body: `إذا وقع الخبر جملة فلا بد أن يشتمل على رابط يربطه بالمبتدأ، وأشهره الضمير العائد عليه (مثل الهاء في «قام أبوه»).`,
+            example: `الْحَدِيقَةُ أَشْجَارُهَا مُثْمِرَةٌ`
+          }
+        ],
+        irabExamples: [
+          { word: `نَحْنُ`, analysis: `ضمير منفصل مبني على الضم في محل رفع مبتدأ.` },
+          { word: `صَادِقُونَ`, analysis: `خبر المبتدأ مرفوع وعلامة رفعه الواو نيابة عن الضمة لأنه جمع مذكر سالم.` }
+        ],
+        quickCheck: {
+          q: `ما نوع الخبر في قولنا: «الكتابُ فوائده كثيرةٌ»؟`,
+          options: [
+            `خبر مفرد`,
+            `جملة فعلية`,
+            `جملة اسمية في محل رفع خبر`,
+            `شبه جملة (جار ومجرور)`
+          ],
+          correct: 2,
+          explanation: `«فوائده» مبتدأ ثانٍ مرفوع والهاء مضاف إليه، و«كثيرةٌ» خبر للمبتدأ الثاني، والجملة الاسمية خبر للمبتدأ الأول «الكتابُ».`
+        }
+      },
+      {
+        id: `ch15`,
+        num: 15,
+        section: `marfuat`,
+        sectionLabel: `مرفوعات الأسماء`,
+        title: `كان وأخواتها (النواسخ الفعلية)`,
+        matn: `وَأَمَّا كَانَ وَأَخَوَاتُهَا فَإِنَّهَا تَرْفَعُ الِاسْمَ، وَتَنْصِبُ الْخَبَرَ، وَهِيَ: كَانَ، وَأَمْسَى، وَأَصْبَحَ، وَأَضْحَى، وَظَلَّ، وَبَاتَ، وَصَارَ، وَلَيْسَ، وَمَا زَالَ، وَمَا انْفَكَّ، وَمَا فَتِئَ، وَمَا بَرِحَ، وَمَا دَامَ، وَمَا تَصَرَّفَ مِنْهَا.`,
+        summary: `تسمى نواسخ الابتداء لأنها تزيل حكم المبتدأ والخبر وتُحدث لهما حكماً جديداً؛ فترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها. وقسمها الشارح بحسب شروط العمل إلى ثلاثة أقسام: (1) ثمانية تعمل بلا شرط (كان إلى ليس). (2) أربعة يُشترط فيها تقدم نفي أو شبهه (ما زال، ما انفك، ما فتئ، ما برح). (3) واحد يُشترط فيه تقدم «ما» المصدرية الظرفية (ما دام). وما تصرف من هذه الأفعال (مضارع، أمر، مصدر، اسم فاعل) يعمل عمل ماضيها.`,
+        rules: [
+          {
+            title: `معاني الأفعال الناسخة`,
+            body: `كان للماضي والاستمرار، أمسى وأصبح وأضحى وظل وبات لتقييد الزمن بالمساء والصباح والضحى والنهار والليل، صار للتحول، ليس للنفي، وأخوات زال للاستمرار، وما دام لبيان المدة.`,
+            example: `وَكَانَ اللَّهُ غَفُورًا رَحِيمًا — لَيْسَ الْكَرِيمُ بَخِيلًا`
+          },
+          {
+            title: `تأثير التصرف في العمل`,
+            body: `مثل «يَكُونُ»، و«كُنْ»، و«مُصْبِحًا»، فكل ما تصرف من الأفعال المتصرفة يعمل عمل الماضي في رفع الاسم ونصب الخبر («كُونُوا قَوَّامِينَ لِلَّهِ»).`,
+            example: `وَلَا يَزَالُونَ مُخْتَلِفِينَ`
+          }
+        ],
+        irabExamples: [
+          { word: `أَصْبَحَ`, analysis: `فعل ماضٍ ناقص ناسخ مبني على الفتح.` },
+          { word: `الْجَوُّ`, analysis: `اسم أصبح مرفوع وعلامة رفعه الضمة الظاهرة.` },
+          { word: `مُعْتَدِلًا`, analysis: `خبر أصبح منصوب وعلامة نصبه الفتحة الظاهرة.` }
+        ],
+        quickCheck: {
+          q: `ما الشرط اللازم لعمل الفعل «زَالَ» عمل «كان»؟`,
+          options: [
+            `أن يأتي في آخر الجملة`,
+            `أن يتقدمه نفي أو شبه نفي (نهي أو دعاء)`,
+            `أن يكون اسمها نكرة`,
+            `تعمل دائماً بلا شروط`
+          ],
+          correct: 1,
+          explanation: `الأفعال الأربعة (زال، انفك، فتئ، برح) لا تعمل عمل كان إلا إذا تقدمها نفي أو نهي أو دعاء، نحو «ما زالَ» و«لا يزالون».`
+        }
+      },
+      {
+        id: `ch16`,
+        num: 16,
+        section: `marfuat`,
+        sectionLabel: `مرفوعات الأسماء`,
+        title: `إنَّ وأخواتها (الحروف الناسخة)`,
+        matn: `وَأَمَّا إِنَّ وَأَخَوَاتُهَا فَإِنَّهَا تَنْصِبُ الِاسْمَ، وَتَرْفَعُ الْخَبَرَ، وَهِيَ: إِنَّ، وَأَنَّ، وَلَكِنَّ، وَكَأَنَّ، وَلَيْتَ، وَلَعَلَّ، تَقُولُ: إِنَّ زَيْدًا قَائِمٌ، وَلَيْتَ عَمْرًا شَاخِصٌ، وَمَا أَشْبَهَ ذَٰلِكَ.`,
+        summary: `هي ستة حروف ناسخة عملها عكس عمل «كان»: تنصب المبتدأ ويسمى اسمها، وترفع الخبر ويسمى خبرها. ومعانيها عند النحاة: «إنَّ» و«أنَّ» للتوكيد (ومواضع كسر همزة «إنَّ» في الابتداء وبعد القول، وفتحها إذا أوِّلت بمصدر)، و«لكنَّ» للاستدراك، و«كأنَّ» للتشبيه، و«ليت» للتمني (طلب المستحيل أو ما فيه عسر)، و«لعلَّ» للترجي والتوقع (طلب المحبوب أو الإشفاق من المكروه).`,
+        rules: [
+          {
+            title: `الفرق بين التمني والترجي`,
+            body: `التمني (بـ«ليت») يكون في المستحيل غالباً أو الممكن البعيد نحو «لَيْتَ الشَّبَابَ يَعُودُ يَوْمًا»، أما الترجي (بـ«لعل») فلا يكون إلا في الممكن المحبوب، والإشفاق في الممكن المكروه.`,
+            example: `لَعَلَّ اللَّهَ يُحْدِثُ بَعْدَ ذَٰلِكَ أَمْرًا`
+          },
+          {
+            title: `عمل إنَّ وأخواتها في الأسماء الخمسة والمثنى`,
+            body: `تظهر علامات النصب الفرعية بوضوح في اسم إنَّ («إِنَّ أَبَاكَ ذُو عِلْمٍ»، «إِنَّ الْمُؤْمِنِينَ إِخْوَةٌ»).`,
+            example: `إِنَّ أَبَاكَ ذُو مَالٍ`
+          }
+        ],
+        irabExamples: [
+          { word: `لَيْتَ`, analysis: `حرف تمنٍ ونصب ناسخ مبني على الفتح.` },
+          { word: `الْمُتَفَوِّقِينَ`, analysis: `اسم ليت منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم.` },
+          { word: `حَاضِرُونَ`, analysis: `خبر ليت مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم.` }
+        ],
+        quickCheck: {
+          q: `أيُّ جملة مما يلي صحيحة نحوياً عند دخول «كَأَنَّ» على جملة «الْجُنْدِيَّانِ أَسَدَانِ»؟`,
+          options: [
+            `كَأَنَّ الْجُنْدِيَّانِ أَسَدَيْنِ`,
+            `كَأَنَّ الْجُنْدِيَّيْنِ أَسَدَانِ`,
+            `كَأَنَّ الْجُنْدِيَّيْنِ أَسَدَيْنِ`,
+            `كَأَنَّ الْجُنْدِيَّانِ أَسَدَانِ`
+          ],
+          correct: 1,
+          explanation: `«كأنَّ» تنصب الاسم («الجنديينِ» بالياء) وترفع الخبر («أسدانِ» بالألف).`
+        }
+      },
+      {
+        id: `ch17`,
+        num: 17,
+        section: `marfuat`,
+        sectionLabel: `مرفوعات الأسماء`,
+        title: `ظننتُ وأخواتها (الناسخة للمبتدأ والخبر مفعولين)`,
+        matn: `وَأَمَّا ظَنَنْتُ وَأَخَوَاتُهَا فَإِنَّهَا تَنْصِبُ الْمُبْتَدَأَ وَالْخَبَرَ عَلَى أَنَّهُمَا مَفْعُولَانِ لَهَا، وَهِيَ: ظَنَنْتُ، وَحَسِبْتُ، وَخِلْتُ، وَزَعَمْتُ، وَرَأَيْتُ، وَعَلِمْتُ، وَوَجَدْتُ، وَاتَّخَذْتُ، وَجَعَلْتُ، وَسَمِعْتُ.`,
+        summary: `بعد أن فرغ من كان (التي ترفع وتنصب) وإنَّ (التي تنصب وترفع)، ذكر النوع الثالث من النواسخ وهو «ظن وأخواتها»، وهي أفعال تدخل على المبتدأ والخبر بعد استيفاء فاعلها فتنصبهما معاً على أنهما مفعولان لها. وقسَّمها الشارح إلى أربعة أقسام: أفعال تفيد الرجحان في الوقوع (ظن، حسب، خال، زعم)، وأفعال تفيد اليقين (رأى القلبية، علم، وجد)، وأفعال تفيد التصيير والانتقال (اتخذ، جعل)، وفعل يدل على السماع بالنية (سمع).`,
+        rules: [
+          {
+            title: `تنبيه التحفة السنية حول «رأى» و«سمع»`,
+            body: `«رأى» التي تنصب مفعولين هي القلبية بمعنى الاعتقاد واليقين، لا البصرية التي تنصب مفعولاً واحداً؛ وكذلك «وجد» بمعنى عَلِم لا بمعنى عثر على الضالة.`,
+            example: `رَأَيْتُ اللَّهَ أَكْبَرَ كُلِّ شَيْءٍ`
+          },
+          {
+            title: `أفعال التحويل والتصيير`,
+            body: `«اتَّخَذَ» و«جَعَلَ» تفيدان تصيير الشيء من حال إلى حال («وَاتَّخَذَ اللَّهُ إِبْرَاهِيمَ خَلِيلًا»).`,
+            example: `جَعَلْتُ الطِّينَ إِبْرِيقًا`
+          }
+        ],
+        irabExamples: [
+          { word: `عَلِمْتُ`, analysis: `فعل ماضٍ ينصب مفعولين، والتاء ضمير متصل مبني في محل رفع فاعل.` },
+          { word: `الصِّدْقَ`, analysis: `مفعول به أول منصوب وعلامة نصبه الفتحة الظاهرة.` },
+          { word: `مُنْجِيًا`, analysis: `مفعول به ثانٍ منصوب وعلامة نصبه الفتحة الظاهرة.` }
+        ],
+        quickCheck: {
+          q: `ما نوع الفعل «ظَنَّ» وأخواته من حيث العمل الإعرابي؟`,
+          options: [
+            `يرفع المبتدأ وينصب الخبر`,
+            `ينصب المبتدأ ويرفع الخبر`,
+            `ينصب المبتدأ والخبر معاً على أنهما مفعولان له`,
+            `يجزم الفعل المضارع`
+          ],
+          correct: 2,
+          explanation: `ظنَّ وأخواتها تستوفي فاعلها أولاً، ثم تنصب المبتدأ مفعولاً أول والخبر مفعولاً ثانياً.`
+        }
+      },
+      {
+        id: `ch18`,
+        num: 18,
+        section: `marfuat`,
+        sectionLabel: `مرفوعات الأسماء`,
+        title: `التوابع الأربعة: النعت والعطف والتوكيد والبدل`,
+        matn: `النَّعْتُ تَابِعٌ لِلْمَنْعُوتِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ، وَتَعْرِيفِهِ وَتَنْكِيرِهِ... وَحُرُوفُ الْعَطْفِ عَشَرَةٌ... وَالتَّوْكِيدُ تَابِعٌ لِلْمُؤَكَّدِ فِي رَفْعِهِ وَنَصْبِهِ وَخَفْضِهِ وَتَعْرِيفِهِ... وَإِذَا أُبْدِلَ اسْمٌ مِنِ اسْمٍ أَوْ فِعْلٌ مِنْ فِعْلٍ تَبِعَهُ فِي جَمِيعِ إِعْرَابِهِ.`,
+        summary: `التابع هو الاسم المشارك لما قبله في إعرابه مطلقاً (رفعاً ونصباً وخفضاً، والفعل يتبع الفعل في البدل والعطف). وتضمّن هذا القسم في التحفة السنية أربعة أبواب: (1) النعت (وينقسم إلى حقيقي يتبع في 4 من 10، وسببي يتبع في 2 من 5)، وذكرت في أثنائه أبواب المعرفة الخمسة والنكرة. (2) العطف بحروفه العشرة (الواو، الفاء، ثم، أو، أم، إمّا، بل، لا، لكنْ، حتى في بعض المواضع). (3) التوكيد: لفظي بتكرار اللفظ، ومعنوي بألفاظ محصورة (النفس، العين، كل، أجمع وتوابعها). (4) البدل بأقسامه الأربعة: بدل الكل من الكل، وبعض من الكل، والاشتمال، والغلط.`,
+        rules: [
+          {
+            title: `أقسام المعارف الخمسة`,
+            body: `1- الضمير («أنا، أنت»). 2- العلم («زيد، مكة»). 3- الاسم المبهم: أسماء الإشارة والأسماء الموصولة («هذا، الذي»). 4- المقترن بالألف واللام («الرجل»). 5- المضاف إلى واحد من هذه الأربعة («غلام زيد»).`,
+            example: `جَاءَ مُحَمَّدٌ الْعَالِمُ`
+          },
+          {
+            title: `أقسام البدل الأربعة`,
+            body: `كل من كل («قام زيدٌ أخوك»)، بعض من كل («أكلتُ الرغيفَ ثلثَهُ»)، اشتمال («نفعني زيدٌ علمُهُ»)، غلط («رأيت زيداً الفرسَ» أردت الفرس فسبق لسانك لزيد).`,
+            example: `اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ`
+          }
+        ],
+        irabExamples: [
+          { word: `حَضَرَ الْقَوْمُ كُلُّهُمْ`, analysis: `كُلُّهُمْ: توكيد معنوي مرفوع وعلامة رفعه الضمة الظاهرة، والهاء ضمير متصل في محل جر مضاف إليه.` },
+          { word: `أَخُوكَ`, analysis: `في «قام زيدٌ أخوك»: بدل كل من كل مرفوع بالواو لأنه من الأسماء الخمسة.` }
+        ],
+        quickCheck: {
+          q: `ما نوع البدل في قولنا: «أَعْجَبَنِي الْأُسْتَاذُ أُسْلُوبُهُ»؟`,
+          options: [
+            `بدل كل من كل (مطابق)`,
+            `بدل بعض من كل`,
+            `بدل اشتمال`,
+            `بدل غلط`
+          ],
+          correct: 2,
+          explanation: `الأسلوب ليس جزءاً مادياً محسوساً من الأستاذ بل صفة معنوية يشتمل عليها، لذا هو بدل اشتمال.`
+        }
+      },
+      {
+        id: `ch19`,
+        num: 19,
+        section: `mansubat`,
+        sectionLabel: `منصوبات الأسماء`,
+        title: `المفعول به (الظاهر والمضمر)`,
+        matn: `الْمَنْصُوبَاتُ خَمْسَةَ عَشَرَ... فَالْمَفْعُولُ بِهِ هُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يَقَعُ بِهِ الْفِعْلُ، نَحْوُ قَوْلِكَ: ضَرَبْتُ زَيْدًا، وَرَكِبْتُ الْفَرَسَ. وَهُوَ قِسْمَانِ: ظَاهِرٌ، وَمُضْمَرٌ.`,
+        summary: `بدأ المصنف باب المنصوبات الخمسة عشر بالمفعول به؛ وهو الاسم الذي وقع عليه فعل الفاعل إثباتاً أو نفياً («ما ضربتُ زيداً»). وهو قسمان: ظاهر ومضمر. والمضمر ينقسم إلى متصل (لا يُبتدأ به الكلام ولا يقع بعد «إلا»، وعدتها اثنا عشر نحو: ضربني، ضربنا، ضربك، ضربه...) ومنفصل (يُبتدأ به ويقع بعد «إلا»، وعدتها اثنا عشر نحو: إياي، إيانا، إياك، إياه...).`,
+        rules: [
+          {
+            title: `الضمائر المتصلة في محل نصب مفعول به`,
+            body: `ياء المتكلم مع نون الوقاية («أكرمني»)، نا المفعولين («أكرمنا»)، كاف الخطاب وفروعها («أكرمكَ، أكرمكِ، أكرمكما...»)، وهاء الغيبة وفروعها («أكرمهُ، أكرمها...»).`,
+            example: `إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ`
+          },
+          {
+            title: `الضمائر المنفصلة في محل نصب`,
+            body: `«إيَّايَ، إيَّانا، إيَّاكَ، إيَّاكِ، إيَّاكما، إيَّاكم، إيَّاكنَّ، إيَّاهُ، إيَّاها، إيَّاهما، إيَّاهم، إيَّاهنَّ».`,
+            example: `إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ`
+          }
+        ],
+        irabExamples: [
+          { word: `إِيَّاكَ`, analysis: `ضمير منفصل مبني على الفتح في محل نصب مفعول به مقدم.` },
+          { word: `نَعْبُدُ`, analysis: `فعل مضارع مرفوع بالضمة، والفاعل ضمير مستتر وجوباً تقديره نحن.` }
+        ],
+        quickCheck: {
+          q: `ما إعراب «الكاف» في قوله تعالى: ﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾؟`,
+          options: [
+            `في محل رفع فاعل`,
+            `في محل نصب مفعول به أول`,
+            `في محل جر مضاف إليه`,
+            `لا محل لها من الإعراب`
+          ],
+          correct: 1,
+          explanation: `الضمير «نا» فاعل، و«الكاف» ضمير متصل في محل نصب مفعول به أول، و«الكوثرَ» مفعول به ثانٍ.`
+        }
+      },
+      {
+        id: `ch20`,
+        num: 20,
+        section: `mansubat`,
+        sectionLabel: `منصوبات الأسماء`,
+        title: `المصدر (المفعول المطلق) وظرفا الزمان والمكان`,
+        matn: `الْمَصْدَرُ هُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يَجِيءُ ثَالِثًا فِي تَصْرِيفِ الْفِعْلِ... وَظَرْفُ الزَّمَانِ هُوَ اسْمُ الزَّمَانِ الْمَنْصُوبُ بِتَقْدِيرِ «فِي»... وَظَرْفُ الْمَكَانِ هُوَ اسْمُ الْمَكَانِ الْمَنْصُوبُ بِتَقْدِيرِ «فِي».`,
+        summary: `المفعول المطلق (المصدر) ينقسم إلى لفظي (يوافق لفظُه لفظَ فعله نحو «قتلته قتلاً») ومعنوي (يوافق معنى فعله دون لفظه نحو «جلستُ قعوداً»). أما المفعول فيه فهو قسمان: ظرف الزمان (صالحه مبهم نحو «حيناً» ومختص نحو «اليومَ»)، وظرف المكان (ويشترط لنصبه عند النحاة أن يكون مبهماً غير محدود كالجهات الست: أمامَ، خلفَ، قدامَ، وراءَ، فوقَ، تحتَ، وعندَ، ومعَ، وإزاءَ، وحذاءَ، وتلقاءَ، وثَمَّ، وهنا).`,
+        rules: [
+          {
+            title: `أقسام المصدر المعنوي واللفظي`,
+            body: `يجيء المصدر لتأكيد عامله («وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا»)، أو لبيان نوعه («سِرتُ سيرَ الصالحينَ»)، أو لبيان عدده («ضربته ضربتين»).`,
+            example: `فَرِحْتُ جَذَلًا (معنوي) — وَصَبَرْتُ صَبْرًا جَمِيلًا (لفظي)`
+          },
+          {
+            title: `شرط ظرف المكان المختص`,
+            body: `المكان المحدود له حدود وأقطار (مثل المسجد، الدار، المدرسة) لا يُنصب ظرفاً، بل يُجر بـ«في» («اعتكفتُ في المسجدِ»).`,
+            example: `جَلَسْتُ أَمَامَ الشَّيْخِ يَوْمَ الْخَمِيسِ`
+          }
+        ],
+        irabExamples: [
+          { word: `أَمَامَ`, analysis: `ظرف مكان منصوب وعلامة نصبه الفتحة الظاهرة وهو مضاف.` },
+          { word: `يَوْمَ`, analysis: `ظرف زمان منصوب وعلامة نصبه الفتحة الظاهرة وهو مضاف.` }
+        ],
+        quickCheck: {
+          q: `لماذا نقول «صليتُ فِي الْمَسْجِدِ» ولا نقول «صليتُ المسجدَ» على الظرفية؟`,
+          options: [
+            `لأن المسجد اسم جامد`,
+            `لأن «المسجد» اسم مكان مختص محدود، وظرف المكان يشترط فيه الإبهام`,
+            `لأن الفعل «صلى» لازم`,
+            `لأن «المسجد» ممنوع من الصرف`
+          ],
+          correct: 1,
+          explanation: `ظروف المكان التي تُنصب على الظرفية بتقدير «في» هي الأسماء المبهمة كالجهات الست، أما المختص فيُجر بالحرف.`
+        }
+      },
+      {
+        id: `ch21`,
+        num: 21,
+        section: `mansubat`,
+        sectionLabel: `منصوبات الأسماء`,
+        title: `الحال والتمييز`,
+        matn: `الْحَالُ هُوَ الِاسْمُ الْمَنْصُوبُ الْمُفَسِّرُ لِمَا انْبَهَمَ مِنَ الْهَيْئَاتِ... وَالتَّمْيِيزُ هُوَ الِاسْمُ الْمَنْصُوبُ الْمُفَسِّرُ لِمَا انْبَهَمَ مِنَ الذَّوَاتِ.`,
+        summary: `اشترك الحال والتمييز في كونهما اسمين فضلتين منصوبين مفسِّرين لإبهام، وافترقا في أن الحال يفسر ما انبهم من الهيئات (صفات الفاعل أو المفعول به وقت وقوع الفعل، نحو «جاء زيدٌ راكباً»)، بينما التمييز يفسر ما انبهم من الذوات (المفرد كالعدد والمقادير، أو النسبة في الجملة نحو «تصبب زيدٌ عرقاً»). وشرط الحال والتمييز معاً ألا يكونا إلا نكرة وألا يكونا إلا بعد تمام الكلام، وأن يكون صاحب الحال معرفة غالباً.`,
+        rules: [
+          {
+            title: `شروط الحال الثلاثة`,
+            body: `1- أن يكون نكرة (فإن ورد بلفظ المعرفة أُوِّل بنكرة كـ«أدخلوهم الأولَ فالأولَ» أي مترتبين). 2- أن يكون بعد تمام الكلام. 3- أن يكون صاحبه معرفة غالباً.`,
+            example: `رَكِبْتُ الْفَرَسَ مُسْرَجًا — لَقِيتُ عَبْدَ اللَّهِ رَاكِبًا`
+          },
+          {
+            title: `نوعا التمييز: تمييز الذات وتمييز النسبة`,
+            body: `تمييز الذات: يقع بعد العدد أو الوزن أو الكيل أو المساحة («اشتريتُ عشرين غلاماً»، «صاعاً تمراً»). وتمييز النسبة: يرفع إبهام جملة قبله («وَاشْتَعَلَ الرَّأْسُ شَيْبًا»، «طاب محمدٌ نفساً»).`,
+            example: `أَنَا أَكْثَرُ مِنْكَ مَالًا وَأَعَزُّ نَفَرًا`
+          }
+        ],
+        irabExamples: [
+          { word: `رَاكِبًا`, analysis: `في «جاء زيدٌ راكباً»: حال منصوب وعلامة نصبه الفتحة الظاهرة.` },
+          { word: `عَرَقًا`, analysis: `في «تصبب زيدٌ عرقاً»: تمييز نسبة منصوب وعلامة نصبه الفتحة الظاهرة.` }
+        ],
+        quickCheck: {
+          q: `ما الفرق الجوهري بين «مُسْرَعًا» في «جاء محمدٌ مسرعاً» و«عِلْمًا» في «تَفَقَّهَ محمدٌ علماً»؟`,
+          options: [
+            `الأول تمييز والثاني حال`,
+            `الأول حال (يفسر الهيئة) والثاني تمييز (يفسر النسبة)`,
+            `كلاهما مفعول به`,
+            `كلاهما نعت`
+          ],
+          correct: 1,
+          explanation: `«مسرعاً» يبيّن هيئة محمد وقت المجيء فهو حال، أما «علماً» فيرفع الإبهام عن نسبة التفقه لمحمد فهو تمييز.`
+        }
+      },
+      {
+        id: `ch22`,
+        num: 22,
+        section: `mansubat`,
+        sectionLabel: `منصوبات الأسماء`,
+        title: `باب الاستثناء`,
+        matn: `وَحُرُوفُ الِاسْتِثْنَاءِ ثَمَانِيَةٌ، وَهِيَ: إِلَّا، وَغَيْرُ، وَسِوًى، وَسُوًى، وَسَوَاءٌ، وَخَلَا، وَعَدَا، وَحَاشَا. فَالْمُسْتَثْنَى بِإِلَّا يُنْصَبُ إِذَا كَانَ الْكَلَامُ تَامًّا مُوجَبًا، نَحْوُ: قَامَ الْقَوْمُ إِلَّا زَيْدًا.`,
+        summary: `الاستثناء إخراج ما بعد الأداة من حكم ما قبلها. وأحوال المستثنى بـ«إلا» ثلاثة: (1) التام الموجب (ذُكر المستثنى منه ولم يسبقه نفي أو شبهه): يجب النصب («قام القوم إلا زيداً»). (2) التام المنفي: يجوز النصب على الاستثناء أو الإتباع على البدلية («ما قام القوم إلا زيدٌ / إلا زيداً»). (3) الناقص المنفي (المفرّغ: لم يُذكر المستثنى منه وسُبق بنفي): يُعرب ما بعد إلا حسب العوامل قبلها كأن «إلا» غير موجودة («ما قام إلا زيدٌ»). وأما «غير» و«سوى» و«سواء» فيُجر ما بعدها بالإضافة، وتأخذ هي نفسها حكم المستثنى بإلا في الإعراب. وأما «خلا» و«عدا» و«حاشا» فيجوز في ما بعدها النصب (على أنها أفعال) أو الجر (على أنها حروف جر).`,
+        rules: [
+          {
+            title: `أحكام المستثنى بـ«إلا» الثلاثة`,
+            body: `1- تام موجب: واجب النصب. 2- تام منفي: جائز النصب أو البدلية (والأرجح البدلية). 3- ناقص منفي: على حسب العوامل («ما ضربتُ إلا زيداً»).`,
+            example: `فَشَرِبُوا مِنْهُ إِلَّا قَلِيلًا مِنْهُمْ`
+          },
+          {
+            title: `المستثنى بـ«غير» و«سوى» و«خلا وعدا وحاشا»`,
+            body: `الاسم الواقع بعد «غير» و«سوى» مجرور بالإضافة دائماً؛ و«غير» تُعرب بالحركات الظاهرة، و«سوى» بالحركات المقدرة. وما بعد خلا وعدا وحاشا يجوز نصبه وجره، إلا إذا سبقتها «ما» المصدرية فيتعين النصب («قام القوم ما خلا زيداً»).`,
+            example: `نَجَحَ الطُّلَّابُ غَيْرَ كَسُولٍ`
+          }
+        ],
+        irabExamples: [
+          { word: `مَا قَامَ إِلَّا زَيْدٌ`, analysis: `كلام ناقص منفي: إلا أداة حصر ملغاة، وزيدٌ فاعل مرفوع بالضمة.` },
+          { word: `مَا مَرَرْتُ إِلَّا بِزَيْدٍ`, analysis: `بزيدٍ: جار ومجرور متعلق بـ«مررت» على حسب العوامل.` }
+        ],
+        quickCheck: {
+          q: `ما الوجهان الجائزان في «المهمل» في قولنا: «ما نجح الطلابُ إلا ...»؟`,
+          options: [
+            `الرفع فقط`,
+            `النصب فقط`,
+            `الرفع على البدلية من «الطلابُ» أو النصب على الاستثناء`,
+            `الجر بالحرف`
+          ],
+          correct: 2,
+          explanation: `الكلام تام (ذُكر المستثنى منه: الطلاب) منفي (سُبق بـ«ما»)، فيجوز «إلا المهملُ» بدلاً، أو «إلا المهملَ» منصوباً على الاستثناء.`
+        }
+      },
+      {
+        id: `ch23`,
+        num: 23,
+        section: `mansubat`,
+        sectionLabel: `منصوبات الأسماء`,
+        title: `لا النافية للجنس والمنادى`,
+        matn: `اعْلَمْ أَنَّ «لَا» تَنْصِبُ النَّكِرَاتِ بِغَيْرِ تَنْوِينٍ إِذَا بَاشَرَتِ النَّكِرَةَ وَلَمْ تَتَكَرَّرْ «لَا»، نَحْوُ: لَا رَجُلَ فِي الدَّارِ... وَالْمُنَادَى خَمْسَةُ أَنْوَاعٍ: الْمُفْرَدُ الْعَلَمُ، وَالنَّكِرَةُ الْمَقْصُودَةُ، وَالنَّكِرَةُ غَيْرُ الْمَقْصُودَةِ، وَالْمُضَافُ، وَالشَّبِيهُ بِالْمُضَافِ.`,
+        summary: `تعمل «لا» النافية للجنس عمل «إنَّ» بشروط: أن يكون اسمها وخبرها نكرتين، وألا يُفصل بينها وبين اسمها بفاصل، وألا تتكرر؛ فإن استوفتها بُني اسمها المفرد على ما يُنصب به («لا رجلَ»، «لا مسلمِينَ»)، وأُعرب المضاف والشبيه بالمضاف منصوباً («لا طالبَ علمٍ مخذولٌ»). وأما المنادى فأقسامه خمسة: الأولان (المفرد العلم والنكرة المقصودة) يُبنيان على ما يُرفعان به في محل نصب من غير تنوين («يا زيدُ»، «يا رجلُ»، «يا زيدانِ»)، والثلاثة الأخيرة (النكرة غير المقصودة والمضاف والشبيه بالمضاف) تُنصب وجوباً («يا غافلاً تَنبَّهْ»، «يا طالبَ العلمِ»، «يا طالعاً جبلاً»).`,
+        rules: [
+          {
+            title: `إهمال «لا» وتكرارها`,
+            body: `إذا دخلت على معرفة أو فُصل بينها وبين اسمها وجب إهمالها وتكرارها («لَا الشَّمْسُ يَنْبَغِي لَهَا...»، «لَا فِيهَا غَوْلٌ وَلَا هُمْ عَنْهَا يُنْزَفُونَ»). وإذا تكررت مع النكرة جاز إعمالها وإلغاؤها.`,
+            example: `لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ`
+          },
+          {
+            title: `الفرق بين النكرة المقصودة وغير المقصودة في النداء`,
+            body: `المقصودة: تنادي بها شخصاً معيناً أمامك فتُبنى على الضم بلا تنوين («يا ظالمُ كفَّ»). غير المقصودة: لا تعين بها أحداً (كنداء الأعمى: «يا رجلاً خُذْ بيدي») فتُنصب وتُنوَّن.`,
+            example: `يَا جِبَالُ أَوِّبِي مَعَهُ — يَا عَبْدَ اللَّهِ`
+          }
+        ],
+        irabExamples: [
+          { word: `لَا رَجُلَ`, analysis: `لا نافية للجنس، ورجلَ اسم لا مبني على الفتح في محل نصب.` },
+          { word: `يَا مُحَمَّدَانِ`, analysis: `منادى مبني على الألف لأنه مثنى في محل نصب على النداء.` }
+        ],
+        quickCheck: {
+          q: `ما إعراب كلمة «طَالِبَ» في قولك: «يَا طَالِبَ الْعِلْمِ اجْتَهِدْ»؟`,
+          options: [
+            `منادى مبني على الضم`,
+            `منادى مضاف منصوب وعلامة نصبه الفتحة الظاهرة`,
+            `نكرة مقصودة مبني على الفتح`,
+            `مفعول لأجله`
+          ],
+          correct: 1,
+          explanation: `«طالبَ العلمِ» منادى مضاف، وحكم المنادى المضاف النصب وجوباً.`
+        }
+      },
+      {
+        id: `ch24`,
+        num: 24,
+        section: `mansubat`,
+        sectionLabel: `منصوبات الأسماء`,
+        title: `المفعول من أجله والمفعول معه`,
+        matn: `وَهُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يُذْكَرُ بَيَانًا لِسَبَبِ وُقُوعِ الْفِعْلِ، نَحْوُ قَوْلِكَ: قَامَ زَيْدٌ إِجْلَالًا لِعَمْرٍو... وَالْمَفْعُولُ مَعَهُ هُوَ الِاسْمُ الْمَنْصُوبُ الَّذِي يُذْكَرُ لِبَيَانِ مَنْ فُعِلَ مَعَهُ الْفِعْلُ، نَحْوُ قَوْلِكَ: جَاءَ الْأَمِيرُ وَالْجَيْشَ، وَاسْتَوَى الْمَاءُ وَالْخَشَبَةَ.`,
+        summary: `المفعول لأجله (من أجله) مصدر قلبي منصوب يُذكر تعليلاً للفعل الذي شاركه في الزمان والفاعل، نحو «قصدتك ابتغاءَ معروفك». فإن فقد شرطاً (كأن لم يكن مصدراً أو لم يتحد في الزمان أو الفاعل) جُر بحرف التعليل (اللام أو من أو في). وأما المفعول معه فهو الاسم الفضلة المنصوب الواقع بعد واو تفيد المصاحبة («مع») مسبوقة بفعل أو ما فيه معنى الفعل، ولا يصح عطفه في المعنى أو يُراد به المصاحبة صراحةً كـ«سرتُ والنيلَ». وختم المصنف المنصوبات بالإشارة إلى خبر كان واسم إنَّ وتوابع المنصوب.`,
+        rules: [
+          {
+            title: `شروط نصب المفعول لأجله`,
+            body: `1- أن يكون مصدراً. 2- أن يكون قلبياً (من أفعال النفس كالرغبة والخشية والإجلال). 3- أن يكون علة لوقوع الفعل. 4- أن يتحد مع الفعل في الزمان والفاعل.`,
+            example: `يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِمْ حَذَرَ الْمَوْتِ`
+          },
+          {
+            title: `متى يتعين النصب على المعية؟`,
+            body: `إذا امتنع العطف لعدم مشاركة ما بعد الواو لما قبلها في الفعل، مثل «استوى الماءُ والخشبةَ»؛ فالخشبة لا تستوي مع الماء، بل ارتفع الماء معها.`,
+            example: `سِرْتُ وَالنِّيلَ — ذَاكَرْتُ وَالْمِصْبَاحَ`
+          }
+        ],
+        irabExamples: [
+          { word: `ابْتِغَاءَ`, analysis: `في «تصدقتُ ابتغاءَ مرضاةِ اللهِ»: مفعول لأجله منصوب وعلامة نصبه الفتحة الظاهرة وهو مضاف.` },
+          { word: `وَالْجَيْشَ`, analysis: `الواو للمعية حرف مبني على الفتح، و«الجيشَ» مفعول معه منصوب وعلامة نصبه الفتحة.` }
+        ],
+        quickCheck: {
+          q: `ما إعراب «طَلَبًا» في جملة «سافرتُ إلى القاهرةِ طلباً للعلمِ»؟`,
+          options: [
+            `مفعول معه`,
+            `مفعول لأجله منصوب بالفتحة`,
+            `تمييز نسبة`,
+            `خبر كان`
+          ],
+          correct: 1,
+          explanation: `«طلباً» مصدر قلبي جاء بياناً لسبب السفر (لماذا سافرت؟ طلباً للعلم)، واتحد مع الفعل في الزمان والفاعل.`
+        }
+      },
+      {
+        id: `ch25`,
+        num: 25,
+        section: `makhfudat`,
+        sectionLabel: `مخفوضات الأسماء`,
+        title: `باب مخفوضات الأسماء (بالحرف وبالإضافة وبالتبعية)`,
+        matn: `الْمَخْفُوضَاتُ ثَلَاثَةُ أَنْوَاعٍ: مَخْفُوضٌ بِالْحَرْفِ، وَمَخْفُوضٌ بِالْإِضَافَةِ، وَتَابِعٌ لِلْمَخْفُوضِ. فَأَمَّا الْمَخْفُوضُ بِالْحَرْفِ فَهُوَ مَا يُخْفَضُ بِمِنْ، وَإِلَى، وَعَنْ، وَعَلَى، وَفِي، وَرُبَّ، وَالْبَاءِ، وَالْكَافِ، وَاللَّامِ، وَبِحُرُوفِ الْقَسَمِ... وَبِوَاوِ رُبَّ، وَبِمُذْ، وَمُنْذُ.`,
+        summary: `خُتمت المقدمة الآجرومية بباب المخفوضات الثلاثة: (1) المخفوض بالحرف: ويدخل فيه حروف الجر المذكورة في أول الكتاب، وزاد عليها هنا «واو رُبَّ» (نحو «وليلٍ كموج البحر»)، و«مُذْ» و«مُنْذُ» (تجران أسماء الزمان). (2) المخفوض بالإضافة: وهو قسمان (وقيل ثلاثة): ما يُقدر فيه «اللام» وتفيد الملك أو الاختصاص («غلامُ زيدٍ»، «حصيرُ المسجدِ»)، وما يُقدر فيه «مِنْ» البيانية وشرطه أن يكون المضاف إليه جنساً للمضاف («خاتمُ حديدٍ»، «ثوبُ خَزٍّ»)، وما يُقدر فيه «في» الظرفية («مَكْرُ اللَّيْلِ» أي مكر في الليل). (3) التابع للمخفوض (كالنعت والعطف والتوكيد والبدل للمجرور).`,
+        rules: [
+          {
+            title: `معاني الإضافة الثلاثة (اللام، مِنْ، في)`,
+            body: `تقدَّر «من» إذا كان المضاف جزءاً من المضاف إليه أو صالحاً للإخبار به عنه («بابُ ساجٍ» أي باب من ساج). وتقدَّر «في» إذا كان المضاف إليه ظرفاً للمضاف («بل مكرُ الليلِ»). وتقدَّر «اللام» فيما عدا ذلك («كتابُ محمدٍ» أي كتاب لمحمد).`,
+            example: `ثَوْبُ خَزٍّ (مِنْ) — مَكْرُ اللَّيْلِ (فِي) — دَارُ زَيْدٍ (اللام)`
+          },
+          {
+            title: `تجريد المضاف من التنوين والنون`,
+            body: `عند الإضافة يُحذف من المضاف التنوين (إن كان منوناً) ونون التثنية ونون جمع المذكر السالم («كِتَابَا زَيْدٍ»، «مُعَلِّمُو الْمَدْرَسَةِ»).`,
+            example: `مُهَنْدِسُو الْمَشْرُوعِ حَاضِرُونَ`
+          }
+        ],
+        irabExamples: [
+          { word: `بَابُ`, analysis: `مبتدأ مرفوع بالضمة، وهو مضاف.` },
+          { word: `خَشَبٍ`, analysis: `مضاف إليه مجرور بالإضافة وعلامة جره الكسرة الظاهرة (والإضافة على تقدير «مِنْ»).` },
+          { word: `الْمَجِيدِ`, analysis: `في «أعوذ بربِّ الناسِ الملكِ»: تابع للمخفوض مجرور وعلامة جره الكسرة.` }
+        ],
+        quickCheck: {
+          q: `على تقدير أيِّ حرف جرٍّ تقع الإضافة في قولنا: «خَاتَمُ ذَهَبٍ»؟`,
+          options: [
+            `على تقدير «اللام»`,
+            `على تقدير «مِنْ» البيانية`,
+            `على تقدير «في» الظرفية`,
+            `على تقدير «عن»`
+          ],
+          correct: 1,
+          explanation: `المضاف إليه (ذهب) جنس للمضاف (خاتم)، والمعنى: خاتم من ذهب، فتكون الإضافة على تقدير «مِنْ».`
+        }
+      }
+    ];
+
+    /* =========================================================================
+       DATA: Interactive I'rab Signs Matrix (10 Word Types x 4 Grammatical Cases)
+       ========================================================================= */
+    const WORD_TYPES = [
+      { id: `mufrad`, label: `الاسم المفرد` },
+      { id: `taksir`, label: `جمع التكسير` },
+      { id: `muannath`, label: `جمع المؤنث السالم` },
+      { id: `muthanna`, label: `المثنى` },
+      { id: `mudhakkar`, label: `جمع المذكر السالم` },
+      { id: `asma5`, label: `الأسماء الخمسة` },
+      { id: `mamnu`, label: `الممنوع من الصرف` },
+      { id: `mudari_sahih`, label: `المضارع الصحيح الآخر` },
+      { id: `mudari_mutall`, label: `المضارع المعتل الآخر` },
+      { id: `afal5`, label: `الأفعال الخمسة` }
+    ];
+
+    const CASE_LABELS = {
+      raf: `الرفع`,
+      nasb: `النصب`,
+      khafd: `الخفض (الجر)`,
+      jazm: `الجزم`
+    };
+
+    const IRAB_MATRIX = {
+      mufrad: {
+        raf: { sign: `الضمة`, type: `علامة أصلية`, rule: `يرفع الاسم المفرد المنصرف بالضمة الظاهرة أو المقدرة للتعذر أو الثقل أو المناسبة.`, example: `حَضَرَ مُحَمَّدٌ — جَاءَ الْفَتَى`, irab: `مُحَمَّدٌ: فاعل مرفوع وعلامة رفعه الضمة الظاهرة.` },
+        nasb: { sign: `الفتحة`, type: `علامة أصلية`, rule: `ينصب الاسم المفرد بالفتحة الظاهرة (حتى في المنقوص لخفتها) أو المقدرة على الألف للتعذر.`, example: `أَكْرَمْتُ خَالِدًا — رَأَيْتُ الْقَاضِيَ`, irab: `خَالِدًا: مفعول به منصوب وعلامة نصبه الفتحة الظاهرة.` },
+        khafd: { sign: `الكسرة`, type: `علامة أصلية`, rule: `يخفض الاسم المفرد المنصرف بالكسرة الظاهرة أو المقدرة.`, example: `مَرَرْتُ بِطَالِبٍ مُجْتَهِدٍ`, irab: `بِطَالِبٍ: الباء حرف جر، وطالبٍ اسم مجرور بالكسرة الظاهرة.` },
+        jazm: null
+      },
+      taksir: {
+        raf: { sign: `الضمة`, type: `علامة أصلية`, rule: `جمع التكسير المنصرف وغير المنصرف يرفع بالضمة الظاهرة أو المقدرة.`, example: `قَامَ الرِّجَالُ — جَاءَ الْعُلَمَاءُ`, irab: `الرِّجَالُ: فاعل مرفوع وعلامة رفعه الضمة الظاهرة.` },
+        nasb: { sign: `الفتحة`, type: `علامة أصلية`, rule: `ينصب جمع التكسير بالفتحة الظاهرة أو المقدرة.`, example: `رَأَيْتُ الطُّلَّابَ فِي الْقَاعَةِ`, irab: `الطُّلَّابَ: مفعول به منصوب وعلامة نصبه الفتحة الظاهرة.` },
+        khafd: { sign: `الكسرة`, type: `علامة أصلية`, rule: `يخفض جمع التكسير المنصرف بالكسرة الظاهرة، أما الممنوع من الصرف منه (صيغة منتهى الجموع) فبالفتحة.`, example: `سَلَّمْتُ عَلَى الرِّجَالِ`, irab: `الرِّجَالِ: اسم مجرور بعلى وعلامة جره الكسرة الظاهرة.` },
+        jazm: null
+      },
+      muannath: {
+        raf: { sign: `الضمة`, type: `علامة أصلية`, rule: `يرفع جمع المؤنث السالم (الجمع بألف وتاء مزيدتين) بالضمة الظاهرة.`, example: `فَازَتِ الْمُجْتَهِدَاتُ`, irab: `الْمُجْتَهِدَاتُ: فاعل مرفوع وعلامة رفعه الضمة الظاهرة.` },
+        nasb: { sign: `الكسرة`, type: `علامة فرعية (نيابة عن الفتحة)`, rule: `ينصب جمع المؤنث السالم بالكسرة نيابة عن الفتحة، وهو موضع وحيد في العربية.`, example: `خَلَقَ اللَّهُ السَّمَاوَاتِ`, irab: `السَّمَاوَاتِ: مفعول به منصوب وعلامة نصبه الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم.` },
+        khafd: { sign: `الكسرة`, type: `علامة أصلية`, rule: `يخفض جمع المؤنث السالم بالكسرة الظاهرة على الأصل.`, example: `أَثْنَيْتُ عَلَى الْمُعَلِّمَاتِ`, irab: `الْمُعَلِّمَاتِ: اسم مجرور بعلى وعلامة جره الكسرة الظاهرة.` },
+        jazm: null
+      },
+      muthanna: {
+        raf: { sign: `الألف`, type: `علامة فرعية (نيابة عن الضمة)`, rule: `يرفع المثنى بالألف المفتوح ما قبلها، ونونه مكسورة عوضاً عن التنوين.`, example: `جَاءَ الصَّدِيقَانِ`, irab: `الصَّدِيقَانِ: فاعل مرفوع وعلامة رفعه الألف نيابة عن الضمة لأنه مثنى.` },
+        nasb: { sign: `الياء`, type: `علامة فرعية (نيابة عن الفتحة)`, rule: `ينصب المثنى بالياء المفتوح ما قبلها المكسور ما بعدها.`, example: `قَرَأْتُ كِتَابَيْنِ نَافِعَيْنِ`, irab: `كِتَابَيْنِ: مفعول به منصوب وعلامة نصبه الياء المفتوح ما قبلها لأنه مثنى.` },
+        khafd: { sign: `الياء`, type: `علامة فرعية (نيابة عن الكسرة)`, rule: `يخفض المثنى بالياء المفتوح ما قبلها المكسور ما بعدها.`, example: `سَلَّمْتُ عَلَى الْعَالِمَيْنِ`, irab: `الْعَالِمَيْنِ: اسم مجرور وعلامة جره الياء نيابة عن الكسرة لأنه مثنى.` },
+        jazm: null
+      },
+      mudhakkar: {
+        raf: { sign: `الواو`, type: `علامة فرعية (نيابة عن الضمة)`, rule: `يرفع جمع المذكر السالم بالواو المضموم ما قبلها، ونونه مفتوحة.`, example: `قَدْ أَفْلَحَ الْمُؤْمِنُونَ`, irab: `الْمُؤْمِنُونَ: فاعل مرفوع وعلامة رفعه الواو نيابة عن الضمة لأنه جمع مذكر سالم.` },
+        nasb: { sign: `الياء`, type: `علامة فرعية (نيابة عن الفتحة)`, rule: `ينصب جمع المذكر السالم بالياء المكسور ما قبلها المفتوح ما بعدها.`, example: `بَشَّرَ اللَّهُ الصَّابِرِينَ`, irab: `الصَّابِرِينَ: مفعول به منصوب وعلامة نصبه الياء نيابة عن الفتحة لأنه جمع مذكر سالم.` },
+        khafd: { sign: `الياء`, type: `علامة فرعية (نيابة عن الكسرة)`, rule: `يخفض جمع المذكر السالم بالياء المكسور ما قبلها.`, example: `رَضِيَ اللَّهُ عَنِ الصَّادِقِينَ`, irab: `الصَّادِقِينَ: اسم مجرور بعن وعلامة جره الياء نيابة عن الكسرة لأنه جمع مذكر سالم.` },
+        jazm: null
+      },
+      asma5: {
+        raf: { sign: `الواو`, type: `علامة فرعية (نيابة عن الضمة)`, rule: `ترفع الأسماء الخمسة (أبوك، أخوك، حموك، فوك، ذو مال) بالواو بشرط أن تكون مفردة مكبرة مضافة لغير ياء المتكلم.`, example: `أَبُوكَ ذُو مَالٍ وَفَضْلٍ`, irab: `أَبُوكَ: مبتدأ مرفوع بالواو نيابة عن الضمة لأنه من الأسماء الخمسة.` },
+        nasb: { sign: `الألف`, type: `علامة فرعية (نيابة عن الفتحة)`, rule: `تنصب الأسماء الخمسة بالألف نيابة عن الفتحة عند استيفاء شروطها.`, example: `إِنَّ أَخَاكَ مُجْتَهِدٌ`, irab: `أَخَاكَ: اسم إنَّ منصوب وعلامة نصبه الألف نيابة عن الفتحة.` },
+        khafd: { sign: `الياء`, type: `علامة فرعية (نيابة عن الكسرة)`, rule: `تخفض الأسماء الخمسة بالياء نيابة عن الكسرة.`, example: `سَلَّمْتُ عَلَى ذِي الْعِلْمِ`, irab: `ذِي: اسم مجرور بعلى وعلامة جره الياء نيابة عن الكسرة لأنه من الأسماء الخمسة.` },
+        jazm: null
+      },
+      mamnu: {
+        raf: { sign: `الضمة (دون تنوين)`, type: `علامة أصلية`, rule: `يرفع الممنوع من الصرف بالضمة الظاهرة من غير تنوين.`, example: `هَٰذَا إِبْرَاهِيمُ — هَٰذِهِ مَسَاجِدُ`, irab: `إِبْرَاهِيمُ: خبر مرفوع وعلامة رفعه الضمة من غير تنوين.` },
+        nasb: { sign: `الفتحة (دون تنوين)`, type: `علامة أصلية`, rule: `ينصب الممنوع من الصرف بالفتحة الظاهرة من غير تنوين.`, example: `أَكْرَمْتُ أَحْمَدَ وَعُثْمَانَ`, irab: `أَحْمَدَ: مفعول به منصوب وعلامة نصبه الفتحة من غير تنوين.` },
+        khafd: { sign: `الفتحة (أو الكسرة مع أل والإضافة)`, type: `علامة فرعية (نيابة عن الكسرة)`, rule: `يخفض بالفتحة نيابة عن الكسرة ما لم يقترن بأل أو يُضف؛ فإن اقترن بأل أو أُضيف خفض بالكسرة.`, example: `رَضِيَ اللَّهُ عَنْ عُمَرَ`, irab: `عُمَرَ: اسم مجرور بعن وعلامة جره الفتحة نيابة عن الكسرة لأنه ممنوع من الصرف.` },
+        jazm: null
+      },
+      mudari_sahih: {
+        raf: { sign: `الضمة`, type: `علامة أصلية`, rule: `يرفع المضارع الصحيح الآخر بالضمة الظاهرة إذا تجرد عن الناصب والجازم ولم تتصل به نون توكيد أو نسوة.`, example: `يَكْتُبُ الطَّالِبُ دَرْسَهُ`, irab: `يَكْتُبُ: فعل مضارع مرفوع وعلامة رفعه الضمة الظاهرة.` },
+        nasb: { sign: `الفتحة`, type: `علامة أصلية`, rule: `ينصب المضارع الصحيح الآخر بالفتحة الظاهرة إذا سبقه أحد النواصب العشرة.`, example: `لَنْ يَنْجَحَ الْكَسُولُ`, irab: `يَنْجَحَ: فعل مضارع منصوب بلن وعلامة نصبه الفتحة الظاهرة.` },
+        khafd: null,
+        jazm: { sign: `السكون`, type: `علامة أصلية`, rule: `يجزم المضارع الصحيح الآخر بالسكون إذا سبقه جازم.`, example: `لَمْ يَلِدْ وَلَمْ يُولَدْ`, irab: `يَلِدْ: فعل مضارع مجزوم بلم وعلامة جزمه السكون.` }
+      },
+      mudari_mutall: {
+        raf: { sign: `الضمة المقدرة`, type: `علامة أصلية مقدرة`, rule: `يرفع بضمة مقدرة على الألف للتعذر، وعلى الواو والياء للثقل.`, example: `يَخْشَى الْمُؤْمِنُ رَبَّهُ — يَدْعُو الدَّاعِي`, irab: `يَخْشَى: مضارع مرفوع بضمة مقدرة على الألف للتعذر.` },
+        nasb: { sign: `الفتحة (ظاهرة على الياء والواو، مقدرة على الألف)`, type: `علامة أصلية`, rule: `تظهر الفتحة على الواو والياء لخفتها («لن يدعوَ»، «لن يرميَ»)، وتقدر على الألف للتعذر («لن يخشى»).`, example: `لَنْ نَدْعُوَ مِنْ دُونِهِ إِلَٰهًا`, irab: `نَدْعُوَ: فعل مضارع منصوب بلن وعلامة نصبه الفتحة الظاهرة.` },
+        khafd: null,
+        jazm: { sign: `حذف حرف العلة`, type: `علامة فرعية (نيابة عن السكون)`, rule: `يحذف حرف العلة (الألف أو الواو أو الياء) وتبقى الحركة المجانسة له قبله دليلاً عليه.`, example: `لَمْ يَخْشَ — لَمْ يَدْعُ — لَمْ يَرْمِ`, irab: `يَدْعُ: فعل مضارع مجزوم بلم وعلامة جزمه حذف الواو من آخره.` }
+      },
+      afal5: {
+        raf: { sign: `ثبوت النون`, type: `علامة فرعية (نيابة عن الضمة)`, rule: `ترفع الأفعال الخمسة (كل مضارع اتصل به ضمير تثنية أو جمع أو مخاطبة) بثبوت النون.`, example: `أَنْتُمْ تَكْتُبُونَ — هُمَا يَفْهَمَانِ`, irab: `تَكْتُبُونَ: فعل مضارع مرفوع بثبوت النون لأنه من الأفعال الخمسة.` },
+        nasb: { sign: `حذف النون`, type: `علامة فرعية (نيابة عن الفتحة)`, rule: `تنصب الأفعال الخمسة بحذف النون نيابة عن الفتحة.`, example: `لَنْ تَنَالُوا الْبِرَّ`, irab: `تَنَالُوا: فعل مضارع منصوب بلن وعلامة نصبه حذف النون.` },
+        khafd: null,
+        jazm: { sign: `حذف النون`, type: `علامة فرعية (نيابة عن السكون)`, rule: `تجزم الأفعال الخمسة بحذف النون نيابة عن السكون.`, example: `لَا تَحْزَنَا — لَمْ يَكْتُبُوا`, irab: `يَكْتُبُوا: فعل مضارع مجزوم بلم وعلامة جزمه حذف النون.` }
+      }
+    };
+
+    /* =========================================================================
+       DATA: Interactive Sentence Parser & Quiz Bank
+       ========================================================================= */
+    const PARSER_SENTENCES = [
+      {
+        id: `s1`,
+        title: `إِنَّ أَبَاكَ ذُو عِلْمٍ وَفَضْلٍ`,
+        bab: `باب الأسماء الخمسة وإنَّ وأخواتها`,
+        tokens: [
+          { word: `إِنَّ`, role: `حرف ناسخ`, irab: `حرف توكيد ونصب مبني على الفتح لا محل له من الإعراب، ينصب الاسم ويرفع الخبر.` },
+          { word: `أَبَاكَ`, role: `اسم إنَّ منصوب`, irab: `«أبا» اسم إنَّ منصوب وعلامة نصبه الألف نيابة عن الفتحة لأنه من الأسماء الخمسة، والكاف ضمير متصل مبني على الفتح في محل جر مضاف إليه.` },
+          { word: `ذُو`, role: `خبر إنَّ مرفوع`, irab: `خبر إنَّ مرفوع وعلامة رفعه الواو نيابة عن الضمة لأنه من الأسماء الخمسة، وهو مضاف.` },
+          { word: `عِلْمٍ`, role: `مضاف إليه`, irab: `مضاف إليه مجرور وعلامة جره الكسرة الظاهرة.` },
+          { word: `وَفَضْلٍ`, role: `معطوف مجرور`, irab: `الواو حرف عطف، و«فضلٍ» اسم معطوف على «علمٍ» مجرور وعلامة جره الكسرة الظاهرة.` }
+        ]
+      },
+      {
+        id: `s2`,
+        title: `لَمْ يَدْعُ الْمُؤْمِنُونَ إِلَّا اللَّهَ`,
+        bab: `جزم المعتل الآخر والاستثناء المفرغ`,
+        tokens: [
+          { word: `لَمْ`, role: `حرف جزم`, irab: `حرف نفي وجزم وقلب مبني على السكون لا محل له من الإعراب.` },
+          { word: `يَدْعُ`, role: `مضارع مجزوم`, irab: `فعل مضارع مجزوم بـ«لم» وعلامة جزمه حذف الواو من آخره، والضمة قبلها دليل عليها.` },
+          { word: `الْمُؤْمِنُونَ`, role: `فاعل مرفوع`, irab: `فاعل مرفوع وعلامة رفعه الواو نيابة عن الضمة لأنه جمع مذكر سالم.` },
+          { word: `إِلَّا`, role: `أداة حصر`, irab: `أداة استثناء ملغاة (لأن الكلام ناقص منفي) تفيد الحصر.` },
+          { word: `اللَّهَ`, role: `مفعول به منصوب`, irab: `لفظ الجلالة مفعول به منصوب وعلامة نصبه الفتحة الظاهرة على آخره.` }
+        ]
+      },
+      {
+        id: `s3`,
+        title: `كَانَ عُمَرُ عَادِلًا`,
+        bab: `كان وأخواتها والممنوع من الصرف`,
+        tokens: [
+          { word: `كَانَ`, role: `فعل ماضٍ ناسخ`, irab: `فعل ماضٍ ناقص ناسخ يرفع الاسم وينصب الخبر مبني على الفتح.` },
+          { word: `عُمَرُ`, role: `اسم كان مرفوع`, irab: `اسم كان مرفوع وعلامة رفعه الضمة الظاهرة من غير تنوين لأنه ممنوع من الصرف (للعلمية والعدل).` },
+          { word: `عَادِلًا`, role: `خبر كان منصوب`, irab: `خبر كان منصوب وعلامة نصبه الفتحة الظاهرة على آخره.` }
+        ]
+      },
+      {
+        id: `s4`,
+        title: `خَلَقَ اللَّهُ السَّمَاوَاتِ وَالْأَرْضَ بِالْحَقِّ`,
+        bab: `نصب جمع المؤنث السالم والمخفوضات`,
+        tokens: [
+          { word: `خَلَقَ`, role: `فعل ماضٍ`, irab: `فعل ماضٍ مبني على الفتح لا محل له من الإعراب.` },
+          { word: `اللَّهُ`, role: `فاعل مرفوع`, irab: `لفظ الجلالة فاعل مرفوع وعلامة رفعه الضمة الظاهرة.` },
+          { word: `السَّمَاوَاتِ`, role: `مفعول به منصوب`, irab: `مفعول به منصوب وعلامة نصبه الكسرة نيابة عن الفتحة لأنه جمع مؤنث سالم.` },
+          { word: `وَالْأَرْضَ`, role: `معطوف منصوب`, irab: `الواو حرف عطف، والأرضَ معطوف على السماوات منصوب وعلامة نصبه الفتحة الظاهرة.` },
+          { word: `بِالْحَقِّ`, role: `جار ومجرور`, irab: `الباء حرف جر، والحقِّ اسم مجرور بالباء وعلامة جره الكسرة الظاهرة.` }
+        ]
+      },
+      {
+        id: `s5`,
+        title: `ظَنَنْتُ الْمُجْتَهِدِينَ فَائِزِينَ`,
+        bab: `ظننتُ وأخواتها وجمع المذكر السالم`,
+        tokens: [
+          { word: `ظَنَنْتُ`, role: `فعل وفاعل`, irab: `ظنَّ: فعل ماضٍ ينصب مفعولين مبني على السكون لاتصاله بتاء الفاعل، والتاء ضمير متصل في محل رفع فاعل.` },
+          { word: `الْمُجْتَهِدِينَ`, role: `مفعول به أول`, irab: `مفعول به أول منصوب وعلامة نصبه الياء نيابة عن الفتحة لأنه جمع مذكر سالم.` },
+          { word: `فَائِزِينَ`, role: `مفعول به ثانٍ`, irab: `مفعول به ثانٍ منصوب وعلامة نصبه الياء نيابة عن الفتحة لأنه جمع مذكر سالم.` }
+        ]
+      },
+      {
+        id: `s6`,
+        title: `يَا طَالِبَ الْعِلْمِ لَا تَغْفُلْ`,
+        bab: `المنادى المضاف وجزم المضارع`,
+        tokens: [
+          { word: `يَا`, role: `حرف نداء`, irab: `حرف نداء مبني على السكون لا محل له من الإعراب.` },
+          { word: `طَالِبَ`, role: `منادى مضاف`, irab: `منادى منصوب وعلامة نصبه الفتحة الظاهرة لأنه مضاف، وهو مضاف.` },
+          { word: `الْعِلْمِ`, role: `مضاف إليه`, irab: `مضاف إليه مجرور وعلامة جره الكسرة الظاهرة.` },
+          { word: `لَا`, role: `ناهية جازمة`, irab: `حرف نهي وجزم مبني على السكون لا محل له من الإعراب.` },
+          { word: `تَغْفُلْ`, role: `مضارع مجزوم`, irab: `فعل مضارع مجزوم بـ«لا» وعلامة جزمه السكون، وفاعله ضمير مستتر وجوباً تقديره أنت.` }
+        ]
+      }
+    ];
+
+    const QUIZ_BANK = [
+      { id: `q1`, cat: `intro`, q: `ما شروط الكلام عند النحاة كما شرحها المؤلف في التحفة السنية؟`, options: [`اللفظ فقط`, `اللفظ، المركب، المفيد، بالوضع العربي`, `المفيد ولو بالإشارة`, `الاسم والفعل معاً`], correct: 1, exp: `يشترط في الكلام الاصطلاحي اجتماع أربعة أمور: اللفظ، والتركيب، والإفادة، والوضع العربي.` },
+      { id: `q2`, cat: `intro`, q: `أيُّ العلامات الآتية تختص بالفعل الماضي وحده دون المضارع والأمر؟`, options: [`قد`, `تاء التأنيث الساكنة`, `السين`, `حروف الجر`], correct: 1, exp: `تاء التأنيث الساكنة تختص بالفعل الماضي نحو «قامتْ»، أما «قد» فتدخل على الماضي والمضارع، والسين للمضارع فقط.` },
+      { id: `q3`, cat: `intro`, q: `ما الدليل على اسمية كلمة «مِنْ» أو عدم اسميتها في «سرتُ من البيتِ»؟`, options: [`«من» اسم لأنها تقبل الجر`, `«من» حرف لأنها لا تقبل علامات الاسم ولا علامات الفعل`, `«من» فعل ماضٍ`, `«من» اسم مبني للتنوين`], correct: 1, exp: `الحرف ما لا يصلح معه دليل الاسم ولا دليل الفعل، و«البيتِ» هو الاسم لقبوله «أل» والجر.` },
+      { id: `q4`, cat: `irab`, q: `ما سبب تقدير الضمة في كلمة «الْفَتَى» عند الرفع؟`, options: [`الثقل`, `اشتغال المحل بحركة المناسبة`, `التعذر على الألف`, `البناء`], correct: 2, exp: `الألف يتعذر تحريكها بأي حركة، فتُقدر عليها الضمة والفتحة والكسرة للتعذر.` },
+      { id: `q5`, cat: `irab`, q: `أي علامة من علامات الإعراب تنوب فيها «الكسرة» عن «الفتحة»؟`, options: [`في الأسماء الخمسة`, `في جمع المؤنث السالم عند النصب`, `في الممنوع من الصرف عند الجر`, `في المثنى عند النصب`], correct: 1, exp: `جمع المؤنث السالم يُنصب بالكسرة نيابة عن الفتحة نحو «خلق الله السماواتِ».` },
+      { id: `q6`, cat: `irab`, q: `متى تخرج «أب» و«أخ» عن إعراب الأسماء الخمسة؟`, options: [`إذا أضيفت إلى ظاهر مثل «أبو بكر»`, `إذا أضيفت إلى ياء المتكلم مثل «أبي» أو لم تُضف`, `إذا وقعت فاعلاً`, `إذا وقعت اسم إنَّ`], correct: 1, exp: `يُشترط في الأسماء الخمسة أن تكون مضافة إلى غير ياء المتكلم؛ فإن أضيفت للياء أعربت بحركات مقدرة، وإن لم تُضف أعربت بالحركات الظاهرة.` },
+      { id: `q7`, cat: `irab`, q: `علامة جزم الفعل المضارع المعتل الآخر نحو «لَمْ يَخْشَ»:`, options: [`الفتحة الظاهرة`, `السكون المقدر`, `حذف حرف العلة (الألف)`, `حذف النون`], correct: 2, exp: `المضارع المعتل الآخر يُجزم بحذف حرف العلة، وتبقى الفتحة قبل الألف المحذوفة دليلاً عليها.` },
+      { id: `q8`, cat: `verbs`, q: `أيُّ الأدوات الآتية تنصب الفعل المضارع بـ«أن» مضمرة وجوباً بعد كون منفي؟`, options: [`لام كي`, `لام الجحود`, `إذنْ`, `لنْ`], correct: 1, exp: `لام الجحود (نحو: ما كان الله ليظلمَهم) ينتصب المضارع بعدها بأن مضمرة وجوباً.` },
+      { id: `q9`, cat: `verbs`, q: `ما عدد الأدوات الجازمة التي تجزم فعلاً واحداً؟`, options: [`أربعة`, `ستة (لم، لما، ألم، ألما، لام الأمر والدعاء، لا في النهي والدعاء)`, `اثنا عشر`, `عشرة`], correct: 1, exp: `ست أدوات تجزم فعلاً واحداً، واثنتا عشرة أداة تجزم فعلين.` },
+      { id: `q10`, cat: `verbs`, q: `ما حكم آخر الفعل الماضي عند اتصاله بواو الجماعة نحو «قَرَؤُوا»؟`, options: [`مرفوع بثبوت النون`, `مبني على فتح مقدر منع من ظهوره اشتغال المحل بحركة المناسبة`, `مبني على السكون`, `معرب بالواو`], correct: 1, exp: `في التحفة السنية: الماضي مفتوح الآخر أبداً ظاهراً أو مقدراً، وضُمّ مع واو الجماعة للمناسبة.` },
+      { id: `q11`, cat: `marfuat`, q: `إذا حُوِّلَتْ جملة «كَتَبَ الطَّالِبُ الدَّرْسَ» إلى المبني للمجهول تصبح:`, options: [`كُتِبَ الطَّالِبُ الدَّرْسَ`, `كُتِبَ الدَّرْسُ`, `يُكْتَبُ الدَّرْسَ`, `كُتِبَ الدَّرْسَ`], correct: 1, exp: `يُضم أول الماضي ويُكسر ما قبل آخره (كُتِبَ)، ويُحذف الفاعل ويُرفع المفعول به نائب فاعل (الدَّرْسُ).` },
+      { id: `q12`, cat: `marfuat`, q: `في قولنا «مُحَمَّدٌ يَطْلُبُ الْعِلْمَ»، ما نوع الخبر؟`, options: [`خبر مفرد`, `جملة فعلية في محل رفع خبر`, `جملة اسمية`, `شبه جملة`], correct: 1, exp: `الخبر هنا الفعل «يطلبُ» وفاعله المستتر (هو) العائد على محمد، وهو جملة فعلية في محل رفع.` },
+      { id: `q13`, cat: `marfuat`, q: `ما الأثر الإعرابي الصحيح لـ«لَيْتَ» وأخواتها على المبتدأ والخبر؟`, options: [`ترفع الاسم وتنصب الخبر`, `تنصب الاسم وترفع الخبر`, `تنصب المبتدأ والخبر معاً`, `تجر الاسم وترفع الخبر`], correct: 1, exp: `إنَّ وأخواتها تنصب المبتدأ اسماً لها وترفع الخبر خبراً لها، عكس عمل كان.` },
+      { id: `q14`, cat: `marfuat`, q: `النعت السببي يتبع منعوته في:`, options: [`التعريف والتنكير فقط`, `الرفع والنصب والخفض والتعريف والتنكير (اثنين من خمسة)`, `أربعة من عشرة كالحقيقي`, `التذكير والتأنيث دائماً`], correct: 1, exp: `النعت السببي يتبع منعوته في الإعراب وفي التعريف والتنكير، أما في التذكير والتأنيث فيتبع ما بعده.` },
+      { id: `q15`, cat: `mansubat`, q: `ما شرط صاحب الحال غالباً عند النحاة؟`, options: [`أن يكون نكرة محضة`, `أن يكون معرفة`, `أن يكون مبنياً`, `أن يتأخر عن الحال`], correct: 1, exp: `الحال لا يكون إلا نكرة، وصاحبه لا يكون إلا معرفة غالباً.` },
+      { id: `q16`, cat: `mansubat`, q: `في جملة «مَا نَجَحَ إِلَّا الْمُجْتَهِدُ»، ما إعراب «الْمُجْتَهِدُ»؟`, options: [`مستثنى منصوب`, `فاعل مرفوع لأن الكلام ناقص منفي (مفرغ)`, `مبتدأ مرفوع`, `بدل منصوب`], correct: 1, exp: `الكلام ناقص (حُذف المستثنى منه) منفي، فـ«إلا» ملغاة وما بعدها يُعرب بحسب العامل قبله (فاعل مرفوع).` },
+      { id: `q17`, cat: `mansubat`, q: `ما حكم المنادى في قولنا: «يَا مَسْجِدُ» إذا قصدتَ مسجداً بعينه؟`, options: [`منصوب بالفتحة`, `مبني على الضم في محل نصب لأنه نكرة مقصودة`, `مجرور بالكسرة`, `ممنوع من الصرف`], correct: 1, exp: `النكرة المقصودة تُبنى على ما تُرفع به (الضم هنا) في محل نصب من غير تنوين.` },
+      { id: `q18`, cat: `makhfudat`, q: `ما التقدير المعنوي للإضافة في «كِتَابُ خَالِدٍ»؟`, options: [`على تقدير «مِنْ»`, `على تقدير «في»`, `على تقدير «اللام» المفيدة للملك أو الاختصاص`, `على تقدير «عن»`], correct: 2, exp: `ما لم يكن المضاف إليه جنساً للمضاف ولا ظرفاً له فالإضافة على تقدير «اللام».` }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (Persisted via window.notebookAppApi)
+       ========================================================================= */
+    let appState = {
+      activeChapterId: `ch01`,
+      studiedChapters: [],
+      bookmarkedChapters: [],
+      chapterNotes: {},
+      chapterQuizAnswers: {},
+      quizAnswers: {},
+      matnOnly: false,
+      largeText: false
+    };
+
+    let uiState = {
+      searchQuery: ``,
+      categoryFilter: `all`,
+      selectedCase: `raf`,
+      selectedWordType: `mufrad`,
+      selectedSentenceId: `s1`,
+      selectedTokenIdx: 0,
+      quizCategory: `all`,
+      currentQuizIdx: 0
+    };
+
+    /* =========================================================================
+       ARABIC NORMALIZATION & HELPERS
+       ========================================================================= */
+    function normalizeArabic(str) {
+      if (!str) return ``;
+      return String(str)
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, ``)
+        .replace(/[أإآٱ]/g, `ا`)
+        .replace(/ى/g, `ي`)
+        .replace(/ة/g, `ه`)
+        .toLowerCase()
+        .trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function highlightMatchText(text, query) {
+      const raw = String(text || ``);
+      const normQ = normalizeArabic(query);
+      if (!normQ) return escapeHtml(raw);
+
+      const diacriticRegex = /[\u064B-\u065F\u0670\u0640]/;
+      const normChars = [];
+      const origStarts = [];
+      const origEnds = [];
+
+      for (let i = 0; i < raw.length; i++) {
+        const ch = raw[i];
+        if (diacriticRegex.test(ch)) {
+          if (origEnds.length > 0) {
+            origEnds[origEnds.length - 1] = i + 1;
+          }
+          continue;
+        }
+        const nCh = ch
+          .replace(/[أإآٱ]/g, `ا`)
+          .replace(/ى/g, `ي`)
+          .replace(/ة/g, `ه`)
+          .toLowerCase();
+        normChars.push(nCh);
+        origStarts.push(i);
+        origEnds.push(i + 1);
+      }
+
+      const normStr = normChars.join(``);
+      const ranges = [];
+      let searchFrom = 0;
+      while (searchFrom <= normStr.length - normQ.length) {
+        const foundIdx = normStr.indexOf(normQ, searchFrom);
+        if (foundIdx === -1) break;
+        const startRaw = origStarts[foundIdx];
+        const endRaw = origEnds[foundIdx + normQ.length - 1];
+        ranges.push([startRaw, endRaw]);
+        searchFrom = foundIdx + normQ.length;
+      }
+
+      if (ranges.length === 0) return escapeHtml(raw);
+
+      let out = ``;
+      let cursor = 0;
+      for (let r = 0; r < ranges.length; r++) {
+        const s = ranges[r][0];
+        const e = ranges[r][1];
+        if (s > cursor) {
+          out += escapeHtml(raw.slice(cursor, s));
+        }
+        out += `<mark class="highlight-match">` + escapeHtml(raw.slice(s, e)) + `</mark>`;
+        cursor = e;
+      }
+      if (cursor < raw.length) {
+        out += escapeHtml(raw.slice(cursor));
+      }
+      return out;
+    }
+
+    function chapterMatchesQuery(ch, query) {
+      const normQ = normalizeArabic(query);
+      if (!normQ) return true;
+      const haystack = normalizeArabic([
+        ch.title,
+        ch.sectionLabel,
+        ch.matn,
+        ch.summary,
+        ch.rules.map(function (r) { return r.title + ` ` + r.body + ` ` + r.example; }).join(` `),
+        ch.irabExamples.map(function (ex) { return ex.word + ` ` + ex.analysis; }).join(` `)
+      ].join(` `));
+      return haystack.indexOf(normQ) !== -1;
+    }
+
+    function getFilteredChapters() {
+      return CHAPTERS.filter(function (ch) {
+        if (uiState.categoryFilter === `bookmarks`) {
+          if (appState.bookmarkedChapters.indexOf(ch.id) === -1) return false;
+        } else if (uiState.categoryFilter !== `all`) {
+          if (ch.section !== uiState.categoryFilter) return false;
+        }
+        return chapterMatchesQuery(ch, uiState.searchQuery);
+      });
+    }
+
+    /* =========================================================================
+       STATE PERSISTENCE (LocalStorage + Host API Fallback)
+       ========================================================================= */
+    const LOCAL_STORAGE_KEY = `tuhfah_saniyyah_mobile_state_v1`;
+
+    function showMobileToast(msg) {
+      const el = document.getElementById(`mobile-toast`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`is-visible`);
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function () {
+        el.classList.remove(`is-visible`);
+      }, 2800);
+    }
+
+    function applySavedObject(saved) {
+      if (saved && typeof saved === `object`) {
+        appState = {
+          activeChapterId: typeof saved.activeChapterId === `string` ? saved.activeChapterId : `ch01`,
+          studiedChapters: Array.isArray(saved.studiedChapters) ? saved.studiedChapters : [],
+          bookmarkedChapters: Array.isArray(saved.bookmarkedChapters) ? saved.bookmarkedChapters : [],
+          chapterNotes: saved.chapterNotes && typeof saved.chapterNotes === `object` ? saved.chapterNotes : {},
+          chapterQuizAnswers: saved.chapterQuizAnswers && typeof saved.chapterQuizAnswers === `object` ? saved.chapterQuizAnswers : {},
+          quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+          matnOnly: Boolean(saved.matnOnly),
+          largeText: Boolean(saved.largeText)
+        };
+      }
+    }
+
+    async function saveAppState() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {}
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) applySavedObject(JSON.parse(raw));
+      } catch (e) {}
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) applySavedObject(saved);
+        } catch (err) {}
+      }
+    }
+
+    /* =========================================================================
+       RENDERING: KPIs, TOC, Reader, Matrix, Parser, Quiz
+       ========================================================================= */
+    function renderKPIs() {
+      const total = CHAPTERS.length;
+      const studiedCount = appState.studiedChapters.length;
+      const pct = Math.round((studiedCount / total) * 100);
+
+      const studiedEl = document.getElementById(`kpi-studied`);
+      const studiedBarEl = document.getElementById(`kpi-studied-bar`);
+      const studiedPctEl = document.getElementById(`kpi-studied-pct`);
+      if (studiedEl) studiedEl.textContent = studiedCount + ` / ` + total;
+      if (studiedBarEl) studiedBarEl.style.width = pct + `%`;
+      if (studiedPctEl) studiedPctEl.textContent = pct + `% من المنهج`;
+
+      const answeredIds = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredIds.forEach(function (qid) {
+        const qObj = QUIZ_BANK.find(function (item) { return item.id === qid; });
+        if (qObj && appState.quizAnswers[qid] === qObj.correct) {
+          correctCount += 1;
+        }
+      });
+      const scoreEl = document.getElementById(`kpi-quiz-score`);
+      const scoreCapEl = document.getElementById(`kpi-quiz-caption`);
+      if (scoreEl) scoreEl.textContent = correctCount + ` / ` + answeredIds.length;
+      if (scoreCapEl) {
+        scoreCapEl.textContent = answeredIds.length === 0
+          ? `أسئلة مجاب عنها من بنك التمرينات`
+          : `من أصل ` + QUIZ_BANK.length + ` سؤالاً تفاعلياً`;
+      }
+
+      const bookmarksEl = document.getElementById(`kpi-bookmarks`);
+      const notesCountEl = document.getElementById(`kpi-notes-count`);
+      const nonEmptyNotes = Object.keys(appState.chapterNotes).filter(function (k) {
+        return appState.chapterNotes[k] && appState.chapterNotes[k].trim().length > 0;
+      }).length;
+      if (bookmarksEl) bookmarksEl.textContent = String(appState.bookmarkedChapters.length);
+      if (notesCountEl) notesCountEl.textContent = nonEmptyNotes + ` ملاحظات مدونة`;
+
+      const activeCh = CHAPTERS.find(function (c) { return c.id === appState.activeChapterId; }) || CHAPTERS[0];
+      const badgeEl = document.getElementById(`last-read-badge`);
+      if (badgeEl && activeCh) {
+        badgeEl.textContent = `القراءة الحالية: الباب ` + activeCh.num + ` — ` + activeCh.title;
+      }
+    }
+
+    function renderSearchStatus(filtered) {
+      const countEl = document.getElementById(`search-results-count`);
+      const clearBtn = document.getElementById(`btn-clear-search`);
+      const isFiltered = uiState.searchQuery.trim() !== `` || uiState.categoryFilter !== `all`;
+
+      if (countEl) {
+        if (!isFiltered) {
+          countEl.textContent = `يعرض الآن جميع الأبواب (` + CHAPTERS.length + ` باباً)`;
+        } else {
+          countEl.textContent = `تم العثور على ` + filtered.length + ` من أصل ` + CHAPTERS.length + ` باباً`;
+        }
+      }
+      if (clearBtn) {
+        clearBtn.style.display = isFiltered ? `inline-flex` : `none`;
+      }
+    }
+
+    function renderTOC() {
+      const container = document.getElementById(`toc-container`);
+      if (!container) return;
+
+      const filtered = getFilteredChapters();
+      renderSearchStatus(filtered);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="margin:0; font-weight:700;">لا توجد أبواب مطابقة لبحثك الحالي.</p>
+            <p style="margin:0; font-size:0.88rem;">جرّب البحث بكلمة مفردة مثل «الرفع» أو «الفاعل» أو امسح التصفية.</p>
+            <button type="button" class="btn btn-primary" onclick="clearSearchAndFilters()">عرض جميع الأبواب</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      SECTIONS.forEach(function (sec) {
+        const items = filtered.filter(function (ch) { return ch.section === sec.id; });
+        if (items.length === 0) return;
+
+        html += `<div class="toc-section-group">`;
+        html += `<div class="toc-section-title">` + escapeHtml(sec.title) + `</div>`;
+        items.forEach(function (ch) {
+          const isSelected = ch.id === appState.activeChapterId;
+          const isDone = appState.studiedChapters.indexOf(ch.id) !== -1;
+          const isStar = appState.bookmarkedChapters.indexOf(ch.id) !== -1;
+          html += `
+            <button type="button" class="toc-item ${isSelected ? `is-selected` : ``}" onclick="selectChapter('${ch.id}')">
+              <div class="toc-item-top">
+                <span class="toc-item-title">${ch.num}. ${highlightMatchText(ch.title, uiState.searchQuery)}</span>
+                <span class="toc-icons">
+                  ${isDone ? `<span class="icon-done" title="تمت المذاكرة">✓</span>` : ``}
+                  ${isStar ? `<span class="icon-star" title="محفوظ في المفضلة">★</span>` : ``}
+                </span>
+              </div>
+              <div class="toc-item-snippet">${highlightMatchText(ch.matn, uiState.searchQuery)}</div>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderReader() {
+      const panel = document.getElementById(`reader-panel`);
+      if (!panel) return;
+
+      const chIdx = CHAPTERS.findIndex(function (c) { return c.id === appState.activeChapterId; });
+      const ch = chIdx >= 0 ? CHAPTERS[chIdx] : CHAPTERS[0];
+      const prevCh = chIdx > 0 ? CHAPTERS[chIdx - 1] : null;
+      const nextCh = chIdx < CHAPTERS.length - 1 ? CHAPTERS[chIdx + 1] : null;
+
+      const isDone = appState.studiedChapters.indexOf(ch.id) !== -1;
+      const isBookmarked = appState.bookmarkedChapters.indexOf(ch.id) !== -1;
+      const savedNote = appState.chapterNotes[ch.id] || ``;
+      const selectedQAnswer = appState.chapterQuizAnswers[ch.id];
+
+      if (appState.largeText) {
+        panel.classList.add(`is-large-text`);
+      } else {
+        panel.classList.remove(`is-large-text`);
+      }
+
+      const toggleMatnBtn = document.getElementById(`btn-toggle-matn`);
+      const toggleMatnLbl = document.getElementById(`label-toggle-matn`);
+      if (toggleMatnBtn && toggleMatnLbl) {
+        toggleMatnBtn.classList.toggle(`btn-active`, appState.matnOnly);
+        toggleMatnLbl.textContent = appState.matnOnly ? `إظهار الشرح الكامل` : `التركيز على المتن فقط`;
+      }
+
+      const toggleFontBtn = document.getElementById(`btn-toggle-font`);
+      const toggleFontLbl = document.getElementById(`label-toggle-font`);
+      if (toggleFontBtn && toggleFontLbl) {
+        toggleFontBtn.classList.toggle(`btn-active`, appState.largeText);
+        toggleFontLbl.textContent = appState.largeText ? `الخط العادي` : `تكبير الخط`;
+      }
+
+      let rulesHtml = ``;
+      ch.rules.forEach(function (r) {
+        rulesHtml += `
+          <div class="rule-card">
+            <div class="rule-card-title">${highlightMatchText(r.title, uiState.searchQuery)}</div>
+            <p class="rule-card-body">${highlightMatchText(r.body, uiState.searchQuery)}</p>
+            <div class="rule-example">${highlightMatchText(r.example, uiState.searchQuery)}</div>
+          </div>
+        `;
+      });
+
+      let irabRowsHtml = ``;
+      ch.irabExamples.forEach(function (ex) {
+        irabRowsHtml += `
+          <tr>
+            <td class="irab-word">${highlightMatchText(ex.word, uiState.searchQuery)}</td>
+            <td>${highlightMatchText(ex.analysis, uiState.searchQuery)}</td>
+          </tr>
+        `;
+      });
+
+      let quickCheckOptionsHtml = ``;
+      ch.quickCheck.options.forEach(function (opt, idx) {
+        let cls = `quiz-option-btn`;
+        if (typeof selectedQAnswer === `number`) {
+          if (idx === ch.quickCheck.correct) {
+            cls += ` is-correct`;
+          } else if (idx === selectedQAnswer) {
+            cls += ` is-wrong`;
+          }
+        }
+        quickCheckOptionsHtml += `
+          <button type="button" class="${cls}" onclick="answerChapterQuestion('${ch.id}', ${idx})">
+            ${escapeHtml(opt)}
+          </button>
+        `;
+      });
+
+      let quickFeedbackHtml = ``;
+      if (typeof selectedQAnswer === `number`) {
+        const isRight = selectedQAnswer === ch.quickCheck.correct;
+        quickFeedbackHtml = `
+          <div class="feedback-banner ${isRight ? `is-success` : `is-error`}">
+            <strong>${isRight ? `إجابة موفقة:` : `تنبيه نحوي:`}</strong>
+            ${escapeHtml(ch.quickCheck.explanation)}
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="reader-top-bar">
+          <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="badge-emerald">${escapeHtml(ch.sectionLabel)}</span>
+            <span class="badge-brass">الباب ${ch.num} من ${CHAPTERS.length}</span>
+          </div>
+          <div class="reader-actions">
+            <button type="button" class="btn ${isDone ? `btn-tertiary` : ``}" onclick="toggleStudied('${ch.id}')">
+              <span>${isDone ? `✓ تمت المذاكرة` : `تحديد كمذاكَر`}</span>
+            </button>
+            <button type="button" class="btn ${isBookmarked ? `btn-active` : ``}" onclick="toggleBookmark('${ch.id}')">
+              <span>${isBookmarked ? `★ في المفضلة` : `☆ حفظ في المفضلة`}</span>
+            </button>
+          </div>
+        </div>
+
+        <h2 class="chapter-heading">${highlightMatchText(ch.title, uiState.searchQuery)}</h2>
+
+        <div class="matn-box">
+          <div class="matn-kicker">
+            <span>نص متن المقدمة الآجرومية</span>
+            <span>الإمام ابن آجروم الصنهاجي</span>
+          </div>
+          <p class="matn-text">${highlightMatchText(ch.matn, uiState.searchQuery)}</p>
+        </div>
+
+        ${appState.matnOnly ? `` : `
+          <div class="sharh-block">
+            <h3 class="sharh-subhead">خلاصة شرح التحفة السنية</h3>
+            <p class="sharh-summary">${highlightMatchText(ch.summary, uiState.searchQuery)}</p>
+            <div class="rules-grid">${rulesHtml}</div>
+          </div>
+
+          <div class="sharh-block">
+            <h3 class="sharh-subhead">نماذج إعرابية من الباب</h3>
+            <div class="table-wrap">
+              <table class="irab-table">
+                <thead>
+                  <tr>
+                    <th>اللفظ / الشاهد</th>
+                    <th>الإعراب التفصيلي</th>
+                  </tr>
+                </thead>
+                <tbody>${irabRowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="quick-check-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <h3 class="sharh-subhead" style="margin:0;">اختبار فهم الباب السريع</h3>
+              <span class="badge-brass">تطبيق مباشر</span>
+            </div>
+            <p style="margin:0; font-weight:600;">${escapeHtml(ch.quickCheck.q)}</p>
+            <div class="quiz-options">${quickCheckOptionsHtml}</div>
+            ${quickFeedbackHtml}
+          </div>
+        `}
+
+        <div class="notes-box">
+          <label class="field-label" for="chapter-note-input">ملاحظاتك وتقييداتك الشخصية على هذا الباب</label>
+          <textarea
+            id="chapter-note-input"
+            class="textarea-input"
+            placeholder="دوّن هنا فائدة نحوية أو شاهداً إضافياً يرتبط بهذا الباب..."
+            oninput="updateChapterNote('${ch.id}', this.value)"
+          >${escapeHtml(savedNote)}</textarea>
+          <div class="notes-footer">
+            <span id="note-save-status">${savedNote.trim() ? `تم حفظ الملاحظة تلقائياً` : `تحفظ الملاحظات تلقائياً في سجل جلستك`}</span>
+            <span>الباب ${ch.num} / ${CHAPTERS.length}</span>
+          </div>
+        </div>
+
+        <div class="chapter-pagination">
+          <button type="button" class="btn" ${prevCh ? `` : `disabled`} onclick="${prevCh ? `selectChapter('${prevCh.id}')` : ``}">
+            <span>→ الباب السابق${prevCh ? `: ` + escapeHtml(prevCh.title) : ``}</span>
+          </button>
+          <button type="button" class="btn btn-primary" ${nextCh ? `` : `disabled`} onclick="${nextCh ? `selectChapter('${nextCh.id}')` : ``}">
+            <span>الباب التالي${nextCh ? `: ` + escapeHtml(nextCh.title) : ``} ←</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderIrabMatrixAndReadout() {
+      const selectCase = document.getElementById(`select-case`);
+      const selectWt = document.getElementById(`select-wordtype`);
+      if (selectCase) selectCase.value = uiState.selectedCase;
+      if (selectWt) selectWt.value = uiState.selectedWordType;
+
+      const readout = document.getElementById(`irab-readout`);
+      const wtObj = WORD_TYPES.find(function (w) { return w.id === uiState.selectedWordType; });
+      const wtLabel = wtObj ? wtObj.label : ``;
+      const caseLabel = CASE_LABELS[uiState.selectedCase] || ``;
+      const cell = IRAB_MATRIX[uiState.selectedWordType] && IRAB_MATRIX[uiState.selectedWordType][uiState.selectedCase];
+
+      if (readout) {
+        if (!cell) {
+          const isNoun = [`mufrad`, `taksir`, `muannath`, `muthanna`, `mudhakkar`, `asma5`, `mamnu`].indexOf(uiState.selectedWordType) !== -1;
+          const reason = isNoun
+            ? `الجزم يختص بالأفعال المضارعة وحدها، والأسماء لا تُجزم أبداً (كما نص ابن آجروم: «وللأسماء من ذلك الرفع والنصب والخفض، ولا جزم فيها»).`
+            : `الخفض (الجر) يختص بالأسماء وحدها، والأفعال لا تُخفض أبداً (كما نص ابن آجروم: «وللأفعال من ذلك الرفع والنصب والجزم، ولا خفض فيها»).`;
+          readout.innerHTML = `
+            <span class="badge-brass">حالة ممتنعة في العربية</span>
+            <h3 class="readout-sign-title">${escapeHtml(wtLabel)} في حالة ${escapeHtml(caseLabel)}</h3>
+            <p style="margin:0; color:var(--on-surface-variant); line-height:1.8;">${escapeHtml(reason)}</p>
+          `;
+        } else {
+          readout.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="badge-emerald">${escapeHtml(cell.type)}</span>
+              <span class="badge-brass">${escapeHtml(wtLabel)} • ${escapeHtml(caseLabel)}</span>
+            </div>
+            <h3 class="readout-sign-title">العلامة: ${escapeHtml(cell.sign)}</h3>
+            <p style="margin:0; color:var(--on-surface); line-height:1.75;">${escapeHtml(cell.rule)}</p>
+            <div class="matn-box" style="padding:var(--space-md);">
+              <span class="matn-kicker">الشاهد التطبيقي</span>
+              <p class="matn-text" style="font-size:1.22rem;">${escapeHtml(cell.example)}</p>
+              <span style="font-size:0.9rem; color:var(--on-surface-variant);">${escapeHtml(cell.irab)}</span>
+            </div>
+          `;
+        }
+      }
+
+      const tbody = document.getElementById(`irab-matrix-tbody`);
+      if (tbody) {
+        let rowsHtml = ``;
+        WORD_TYPES.forEach(function (wt) {
+          rowsHtml += `<tr>`;
+          rowsHtml += `<td style="font-weight:700; white-space:nowrap;">${escapeHtml(wt.label)}</td>`;
+          [`raf`, `nasb`, `khafd`, `jazm`].forEach(function (cKey) {
+            const info = IRAB_MATRIX[wt.id][cKey];
+            const isSelected = uiState.selectedWordType === wt.id && uiState.selectedCase === cKey;
+            const text = info ? info.sign : `يمتنع`;
+            rowsHtml += `
+              <td>
+                <button
+                  type="button"
+                  class="matrix-cell-btn ${info ? `` : `is-na`} ${isSelected ? `is-active-cell` : ``}"
+                  onclick="pickMatrixCell('${wt.id}', '${cKey}')"
+                >${escapeHtml(text)}</button>
+              </td>
+            `;
+          });
+          rowsHtml += `</tr>`;
+        });
+        tbody.innerHTML = rowsHtml;
+      }
+    }
+
+    function renderSentenceParser() {
+      const selEl = document.getElementById(`sentence-select`);
+      if (selEl && selEl.options.length === 0) {
+        PARSER_SENTENCES.forEach(function (s) {
+          const opt = document.createElement(`option`);
+          opt.value = s.id;
+          opt.textContent = s.title + ` (` + s.bab + `)`;
+          selEl.appendChild(opt);
+        });
+      }
+      if (selEl) selEl.value = uiState.selectedSentenceId;
+
+      const sObj = PARSER_SENTENCES.find(function (s) { return s.id === uiState.selectedSentenceId; }) || PARSER_SENTENCES[0];
+      if (uiState.selectedTokenIdx >= sObj.tokens.length) {
+        uiState.selectedTokenIdx = 0;
+      }
+
+      const tokensEl = document.getElementById(`sentence-tokens`);
+      if (tokensEl) {
+        let html = ``;
+        sObj.tokens.forEach(function (t, idx) {
+          const active = idx === uiState.selectedTokenIdx;
+          html += `
+            <button type="button" class="token-btn ${active ? `is-active-token` : ``}" onclick="selectParserToken(${idx})">
+              ${escapeHtml(t.word)}
+            </button>
+          `;
+        });
+        tokensEl.innerHTML = html;
+      }
+
+      const detailEl = document.getElementById(`token-detail-box`);
+      const activeToken = sObj.tokens[uiState.selectedTokenIdx];
+      if (detailEl && activeToken) {
+        detailEl.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <strong style="font-family:var(--font-headline); font-size:1.35rem; color:var(--on-primary-container);">${escapeHtml(activeToken.word)}</strong>
+            <span class="badge-emerald">${escapeHtml(activeToken.role)}</span>
+          </div>
+          <p style="margin:0; line-height:1.75; color:var(--on-surface);">${escapeHtml(activeToken.irab)}</p>
+          <span style="font-size:0.82rem; color:var(--on-surface-variant);">الشاهد من: ${escapeHtml(sObj.bab)}</span>
+        `;
+      }
+    }
+
+    function getFilteredQuizList() {
+      if (uiState.quizCategory === `all`) return QUIZ_BANK;
+      return QUIZ_BANK.filter(function (q) { return q.cat === uiState.quizCategory; });
+    }
+
+    function renderQuizWorkbench() {
+      const container = document.getElementById(`quiz-workbench-body`);
+      const catSel = document.getElementById(`quiz-category-select`);
+      if (catSel) catSel.value = uiState.quizCategory;
+      if (!container) return;
+
+      const list = getFilteredQuizList();
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">لا توجد أسئلة في هذا التصنيف.</div>`;
+        return;
+      }
+      if (uiState.currentQuizIdx >= list.length) {
+        uiState.currentQuizIdx = 0;
+      }
+
+      const qObj = list[uiState.currentQuizIdx];
+      const chosen = appState.quizAnswers[qObj.id];
+
+      let optsHtml = ``;
+      qObj.options.forEach(function (opt, idx) {
+        let cls = `quiz-option-btn`;
+        if (typeof chosen === `number`) {
+          if (idx === qObj.correct) {
+            cls += ` is-correct`;
+          } else if (idx === chosen) {
+            cls += ` is-wrong`;
+          }
+        }
+        optsHtml += `
+          <button type="button" class="${cls}" onclick="answerQuizBank('${qObj.id}', ${idx})">
+            ${escapeHtml(opt)}
+          </button>
+        `;
+      });
+
+      let feedbackHtml = ``;
+      if (typeof chosen === `number`) {
+        const isRight = chosen === qObj.correct;
+        feedbackHtml = `
+          <div class="feedback-banner ${isRight ? `is-success` : `is-error`}">
+            <strong>${isRight ? `أحسنت! إجابة صحيحة:` : `راجع القاعدة:`}</strong>
+            ${escapeHtml(qObj.exp)}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <span class="badge-brass">سؤال ${uiState.currentQuizIdx + 1} من ${list.length}</span>
+          <span style="font-size:0.84rem; color:var(--on-surface-variant);">من تمرينات التحفة السنية</span>
+        </div>
+        <p style="margin:0; font-weight:700; font-size:1.02rem; line-height:1.65;">${escapeHtml(qObj.q)}</p>
+        <div class="quiz-options" style="grid-template-columns:1fr;">${optsHtml}</div>
+        ${feedbackHtml}
+        <div style="display:flex; justify-content:space-between; gap:var(--space-sm); margin-top:var(--space-xs);">
+          <button type="button" class="btn" ${uiState.currentQuizIdx > 0 ? `` : `disabled`} onclick="stepQuiz(-1)">
+            → السؤال السابق
+          </button>
+          <button type="button" class="btn btn-primary" ${uiState.currentQuizIdx < list.length - 1 ? `` : `disabled`} onclick="stepQuiz(1)">
+            السؤال التالي ←
+          </button>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderTOC();
+      renderReader();
+      renderIrabMatrixAndReadout();
+      renderSentenceParser();
+      renderQuizWorkbench();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* =========================================================================
+       HOISTED EVENT HANDLERS (defensive_js.md)
+       ========================================================================= */
+    function handleSearchInput(val) {
+      uiState.searchQuery = val || ``;
+      const filtered = getFilteredChapters();
+      if (filtered.length > 0 && !filtered.some(function (c) { return c.id === appState.activeChapterId; })) {
+        appState.activeChapterId = filtered[0].id;
+      }
+      renderTOC();
+      renderReader();
+    }
+
+    function setCategoryFilter(cat, btnEl) {
+      uiState.categoryFilter = cat;
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(function (p) {
+        p.classList.toggle(`is-active`, p.dataset.cat === cat);
+      });
+      const filtered = getFilteredChapters();
+      if (filtered.length > 0 && !filtered.some(function (c) { return c.id === appState.activeChapterId; })) {
+        appState.activeChapterId = filtered[0].id;
+      }
+      renderTOC();
+      renderReader();
+    }
+
+    function clearSearchAndFilters() {
+      uiState.searchQuery = ``;
+      uiState.categoryFilter = `all`;
+      const input = document.getElementById(`search-input`);
+      if (input) input.value = ``;
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(function (p) {
+        p.classList.toggle(`is-active`, p.dataset.cat === `all`);
+      });
+      renderTOC();
+      renderReader();
+    }
+
+    function setActiveBottomTab(navKey) {
+      document.querySelectorAll(`.bottom-tab-btn`).forEach(function (b) {
+        b.classList.toggle(`is-active`, b.dataset.nav === navKey);
+      });
+    }
+
+    function toggleMobileToc(forceOpen) {
+      const toc = document.getElementById(`toc-container`);
+      const btn = document.getElementById(`btn-mobile-toc`);
+      if (!toc) return;
+      const shouldOpen = typeof forceOpen === `boolean` ? forceOpen : toc.classList.contains(`is-mobile-collapsed`);
+      toc.classList.toggle(`is-mobile-collapsed`, !shouldOpen);
+      if (btn) btn.classList.toggle(`btn-active`, shouldOpen);
+    }
+
+    function toggleMobileFilters(forceOpen) {
+      const bar = document.getElementById(`search-toolbar`);
+      const btn = document.getElementById(`btn-mobile-filters`);
+      if (!bar) return;
+      const shouldOpen = typeof forceOpen === `boolean` ? forceOpen : bar.classList.contains(`is-mobile-collapsed`);
+      bar.classList.toggle(`is-mobile-collapsed`, !shouldOpen);
+      if (btn) btn.classList.toggle(`btn-active`, shouldOpen);
+    }
+
+    function mobileNavTo(navKey) {
+      setActiveBottomTab(navKey);
+      if (navKey === `toc`) {
+        toggleMobileToc(true);
+        const target = document.getElementById(`explorer-workspace`);
+        if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+        return;
+      }
+      if (navKey === `reader`) {
+        toggleMobileToc(false);
+        const target = document.getElementById(`reader-panel`);
+        if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+        return;
+      }
+      if (navKey === `matrix`) {
+        const target = document.getElementById(`irab-matrix`);
+        if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+        return;
+      }
+      if (navKey === `lab`) {
+        const target = document.getElementById(`practice-lab`);
+        if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function selectChapter(chapterId) {
+      appState.activeChapterId = chapterId;
+      renderKPIs();
+      renderTOC();
+      renderReader();
+      saveAppState();
+      if (window.innerWidth <= 768) {
+        toggleMobileToc(false);
+        setActiveBottomTab(`reader`);
+        setTimeout(function () {
+          document.getElementById(`reader-panel`)?.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }, 60);
+      }
+    }
+
+    function toggleStudied(chapterId) {
+      const idx = appState.studiedChapters.indexOf(chapterId);
+      if (idx === -1) {
+        appState.studiedChapters.push(chapterId);
+      } else {
+        appState.studiedChapters.splice(idx, 1);
+      }
+      renderKPIs();
+      renderTOC();
+      renderReader();
+      saveAppState();
+    }
+
+    function toggleBookmark(chapterId) {
+      const idx = appState.bookmarkedChapters.indexOf(chapterId);
+      if (idx === -1) {
+        appState.bookmarkedChapters.push(chapterId);
+      } else {
+        appState.bookmarkedChapters.splice(idx, 1);
+      }
+      renderKPIs();
+      renderTOC();
+      renderReader();
+      saveAppState();
+    }
+
+    function toggleMatnOnly() {
+      appState.matnOnly = !appState.matnOnly;
+      renderReader();
+      saveAppState();
+    }
+
+    function toggleFontSize() {
+      appState.largeText = !appState.largeText;
+      renderReader();
+      saveAppState();
+    }
+
+    function updateChapterNote(chapterId, value) {
+      appState.chapterNotes[chapterId] = value;
+      const statusEl = document.getElementById(`note-save-status`);
+      if (statusEl) statusEl.textContent = `تم حفظ التعديل`;
+      renderKPIs();
+      saveAppState();
+    }
+
+    function answerChapterQuestion(chapterId, optIdx) {
+      appState.chapterQuizAnswers[chapterId] = optIdx;
+      renderReader();
+      saveAppState();
+    }
+
+    function updateIrabDiagnostic() {
+      const selCase = document.getElementById(`select-case`);
+      const selWt = document.getElementById(`select-wordtype`);
+      if (selCase) uiState.selectedCase = selCase.value;
+      if (selWt) uiState.selectedWordType = selWt.value;
+      renderIrabMatrixAndReadout();
+    }
+
+    function pickMatrixCell(wordTypeId, caseKey) {
+      uiState.selectedWordType = wordTypeId;
+      uiState.selectedCase = caseKey;
+      renderIrabMatrixAndReadout();
+    }
+
+    function selectParserSentence(sentenceId) {
+      uiState.selectedSentenceId = sentenceId;
+      uiState.selectedTokenIdx = 0;
+      renderSentenceParser();
+    }
+
+    function selectParserToken(idx) {
+      uiState.selectedTokenIdx = idx;
+      renderSentenceParser();
+    }
+
+    function setQuizCategory(cat) {
+      uiState.quizCategory = cat;
+      uiState.currentQuizIdx = 0;
+      renderQuizWorkbench();
+    }
+
+    function answerQuizBank(questionId, optIdx) {
+      appState.quizAnswers[questionId] = optIdx;
+      renderKPIs();
+      renderQuizWorkbench();
+      saveAppState();
+    }
+
+    function stepQuiz(delta) {
+      const list = getFilteredQuizList();
+      const next = uiState.currentQuizIdx + delta;
+      if (next >= 0 && next < list.length) {
+        uiState.currentQuizIdx = next;
+        renderQuizWorkbench();
+      }
+    }
+
+    function resetQuizProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `اضغط مجدداً لتأكيد مسح الإجابات`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `إعادة ضبط الاختبار`;
+      appState.quizAnswers = {};
+      uiState.currentQuizIdx = 0;
+      renderKPIs();
+      renderQuizWorkbench();
+      saveAppState();
+    }
+
+    function resetAllAppState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `اضغط مجدداً لتأكيد المسح الكامل`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `مسح سجل الدراسة`;
+      appState = {
+        activeChapterId: `ch01`,
+        studiedChapters: [],
+        bookmarkedChapters: [],
+        chapterNotes: {},
+        chapterQuizAnswers: {},
+        quizAnswers: {},
+        matnOnly: false,
+        largeText: false
+      };
+      renderAll();
+      saveAppState();
+    }
+
+    function exportStudyNotes() {
+      const lines = [
+        `ملخص التقدم والملاحظات — التحفة السنية بشرح المقدمة الآجرومية`,
+        `=============================================================`,
+        `الأبواب المدروسة: ` + appState.studiedChapters.length + ` من ` + CHAPTERS.length,
+        `الأبواب المحفوظة في المفضلة: ` + appState.bookmarkedChapters.length,
+        ``
+      ];
+      CHAPTERS.forEach(function (ch) {
+        const isDone = appState.studiedChapters.indexOf(ch.id) !== -1;
+        const isStar = appState.bookmarkedChapters.indexOf(ch.id) !== -1;
+        const note = appState.chapterNotes[ch.id] ? appState.chapterNotes[ch.id].trim() : ``;
+        if (isDone || isStar || note) {
+          lines.push(`• الباب ` + ch.num + `: ` + ch.title + (isDone ? ` [تمت المذاكرة]` : ``) + (isStar ? ` [مفضلة]` : ``));
+          if (note) {
+            lines.push(`  ملاحظتي: ` + note);
+          }
+          lines.push(``);
+        }
+      });
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `tuhfah-saniyyah-study-notes.txt`
+        });
+        showMobileToast(`تم تصدير ملاحظاتك وتقدمك بنجاح`);
+        return;
+      }
+      try {
+        const blob = new Blob([`﻿` + content], { type: `text/plain;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `tuhfah-saniyyah-study-notes.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showMobileToast(`تم حفظ ملف الملاحظات والتقدم`);
+      } catch (e) {
+        showMobileToast(`تعذر تصدير الملف على هذا الجهاز`);
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      await loadAppState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

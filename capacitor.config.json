@@ -1,0 +1,8 @@
+{
+  "appId": "com.tuhfah.ajurrumiyyah",
+  "appName": "التحفة السنية",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
