@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#b84a24">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="التحفة السنية">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="terracotta">
   <title>التحفة السنية بشرح المقدمة الآجرومية — المستكشف التفاعلي</title>
@@ -1284,6 +1290,9 @@
         padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
       }
       .bottom-tab-btn {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        user-select: none;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -3710,6 +3719,9 @@
     async function initApp() {
       await loadAppState();
       renderAll();
+      if (`serviceWorker` in navigator && (window.location.protocol === `https:` || window.location.hostname === `localhost`)) {
+        navigator.serviceWorker.register(`./sw.js`).catch(function () {});
+      }
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }

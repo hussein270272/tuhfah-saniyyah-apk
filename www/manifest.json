@@ -1,0 +1,27 @@
+{
+  "name": "التحفة السنية بشرح المقدمة الآجرومية",
+  "short_name": "التحفة السنية",
+  "description": "المستكشف التفاعلي لأبواب التحفة السنية الخمسة والعشرين مع متن الآجرومية وعلامات الإعراب والتمرينات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f9f3eb",
+  "theme_color": "#b84a24",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
